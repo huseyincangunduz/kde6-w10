@@ -185,6 +185,32 @@ DropArea {
 		tileGrid.tileModelChanged()
 	}
 
+	// A tile keeps its top left corner when resized, so the new size
+	// must stay inside the grid and must not cover another tile.
+	function canResizeTile(tile, w, h) {
+		if (w <= tile.w && h <= tile.h) {
+			return true
+		}
+		if (tile.x + w > columns) {
+			return false
+		}
+		return getTilesInArea({
+			x1: tile.x,
+			y1: tile.y,
+			x2: tile.x + w - 1,
+			y2: tile.y + h - 1,
+		}).every(function(other) { return other === tile })
+	}
+
+	function resizeTile(tile, w, h) {
+		if (tile.w == w && tile.h == h) {
+			return
+		}
+		tile.w = w
+		tile.h = h
+		tileGrid.tileModelChanged()
+	}
+
 	function extractDropUrl(event) {
 		if (!event) {
 			return ""

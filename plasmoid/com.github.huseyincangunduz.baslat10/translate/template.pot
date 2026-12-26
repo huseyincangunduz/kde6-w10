@@ -502,3 +502,23 @@ msgstr ""
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Right Click Menu"
 msgstr ""
+
+#: ../contents/ui/AppContextMenu.qml
+msgid "Resize"
+msgstr ""
+
+#: ../contents/ui/AppContextMenu.qml
+msgid "Small"
+msgstr ""
+
+#: ../contents/ui/AppContextMenu.qml
+msgid "Medium"
+msgstr ""
+
+#: ../contents/ui/AppContextMenu.qml
+msgid "Wide"
+msgstr ""
+
+#: ../contents/ui/AppContextMenu.qml
+msgid "Large"
+msgstr ""

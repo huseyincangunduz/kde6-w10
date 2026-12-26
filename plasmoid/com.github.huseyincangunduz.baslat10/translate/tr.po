@@ -513,3 +513,23 @@ msgstr "~/.cache için boş bırakın"
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Right Click Menu"
 msgstr "Sağ Tık Menüsü"
+
+#: ../contents/ui/AppContextMenu.qml
+msgid "Resize"
+msgstr "Yeniden boyutlandır"
+
+#: ../contents/ui/AppContextMenu.qml
+msgid "Small"
+msgstr "Küçük"
+
+#: ../contents/ui/AppContextMenu.qml
+msgid "Medium"
+msgstr "Orta"
+
+#: ../contents/ui/AppContextMenu.qml
+msgid "Wide"
+msgstr "Geniş"
+
+#: ../contents/ui/AppContextMenu.qml
+msgid "Large"
+msgstr "Büyük"

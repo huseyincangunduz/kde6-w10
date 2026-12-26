@@ -84,6 +84,34 @@ Item {
 				menu.addMenuItem(menuItem)
 			}
 
+			// Same sizes as the "Resize" menu in Windows 10.
+			function addResizeMenu(tile) {
+				var resizeItem = menu.newMenuItem()
+				resizeItem.text = i18n("Resize")
+				resizeItem.icon = "transform-scale"
+				menu.addMenuItem(resizeItem)
+
+				var subMenu = subMenuComponent.createObject(menu, { visualParent: resizeItem.action })
+				var sizes = [
+					{ text: i18n("Small"), w: 1, h: 1 },
+					{ text: i18n("Medium"), w: 2, h: 2 },
+					{ text: i18n("Wide"), w: 4, h: 2 },
+					{ text: i18n("Large"), w: 4, h: 4 },
+				]
+				sizes.forEach(function(size) {
+					var sizeItem = Qt.createQmlObject("import org.kde.plasma.extras as PlasmaExtras; PlasmaExtras.MenuItem {}", subMenu)
+					sizeItem.text = size.text
+					sizeItem.checkable = true
+					sizeItem.checked = tile.w == size.w && tile.h == size.h
+					sizeItem.enabled = tileGrid.canResizeTile(tile, size.w, size.h)
+					sizeItem.clicked.connect(function() {
+						// Resizing recreates every TileItem, so let this menu finish first.
+						Qt.callLater(tileGrid.resizeTile, tile, size.w, size.h)
+					})
+					subMenu.addMenuItem(sizeItem)
+				})
+			}
+
 			// https://invent.kde.org/plasma/plasma-desktop/-/blob/Plasma/5.8/applets/taskmanager/package/contents/ui/ContextMenu.qml#L75
 			// https://invent.kde.org/plasma/plasma-desktop/-/blob/Plasma/5.27/applets/taskmanager/package/contents/ui/ContextMenu.qml#L75
 			// https://invent.kde.org/plasma/plasma-desktop/-/blob/master/applets/taskmanager/package/contents/ui/ContextMenu.qml
@@ -127,6 +155,12 @@ Item {
 				})
 			}
 		}
+	}
+
+	Component {
+		id: subMenuComponent
+
+		PlasmaExtras.Menu {}
 	}
 
 	Component {

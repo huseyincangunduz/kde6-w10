@@ -151,6 +151,10 @@ Item {
 		onPopulateMenu: function(menu) {
 			if (!plasmoid.configuration.tilesLocked) {
 				menu.addPinToMenuAction(modelData.url)
+				if (modelData.tileType != "group") {
+					// modelData is a copy, so pass the real tile.
+					menu.addResizeMenu(tileGrid.tileModel[index])
+				}
 			}
 
 			appObj.addActionList(menu)
