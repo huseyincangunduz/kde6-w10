@@ -3,15 +3,13 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
 # KDE Plasma 6 için Windows 10 görünümü kurulum betiği.
-# Kullanım: ./kur.sh [-y] [--klassysiz] [--panelsiz]
+# Kullanım: ./kur.sh [-y] [--koyu|--acik] [--klassysiz] [--panelsiz]
 # English: run ./setup.sh (same installer, English messages)
 set -euo pipefail
 
 KLASSY_REPO="https://github.com/paulmcauley/klassy"
 KLASSY_DAL="${KLASSY_DAL:-plasma6.6}" # Klassy'nin kararlı dalı
 KLASSY_ONAYAR="Defenestrated 10"
-STIL="w10-dark"
-RENK="W10Dark"
 
 BURASI="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 VERI="${XDG_DATA_HOME:-$HOME/.local/share}"
@@ -22,19 +20,25 @@ ONBELLEK="${XDG_CACHE_HOME:-$HOME/.cache}/kde6-w10"
 DIL="${W10_DIL:-tr}"
 m() { if [ "$DIL" = en ]; then printf '%s' "$2"; else printf '%s' "$1"; fi; }
 
-HEP_EVET=0 KLASSY=1 PANEL=1
+HEP_EVET=0 KLASSY=1 PANEL=1 TEMA=""
 for arg in "$@"; do
     case "$arg" in
         -y|--evet|--yes) HEP_EVET=1 ;;
+        --koyu|--dark) TEMA=koyu ;;
+        --acik|--açık|--light) TEMA=acik ;;
         --klassysiz|--no-klassy) KLASSY=0 ;;
         --panelsiz|--no-panel) PANEL=0 ;;
         -h|--help|--yardim)
-            m "Kullanım: ./kur.sh [-y] [--klassysiz] [--panelsiz]
+            m "Kullanım: ./kur.sh [-y] [--koyu|--acik] [--klassysiz] [--panelsiz]
   -y            Soru sormadan devam et
+  --koyu        Koyu temayı uygula
+  --acik        Açık temayı uygula
   --klassysiz   Klassy'yi kurma, ayarlarına dokunma
   --panelsiz    Panelin düzenini değiştirme
-" "Usage: ./setup.sh [-y] [--no-klassy] [--no-panel]
+" "Usage: ./setup.sh [-y] [--dark|--light] [--no-klassy] [--no-panel]
   -y            Do not ask questions
+  --dark        Apply the dark theme
+  --light       Apply the light theme
   --no-klassy   Do not install Klassy or touch its settings
   --no-panel    Do not change the panel layout
 "
@@ -60,6 +64,22 @@ for k in kpackagetool6 kwriteconfig6 plasma-apply-colorscheme plasma-apply-deskt
     command -v "$k" >/dev/null || hata "$(m "$k bulunamadı. Bu betik KDE Plasma 6 ister." "$k not found. This script needs KDE Plasma 6.")"
 done
 QDBUS="$(command -v qdbus-qt6 || command -v qdbus6 || command -v qdbus || true)"
+
+# --- Tema --------------------------------------------------------------------
+# Seçim yapılmadıysa kullanılan tema korunur, ilk kurulumda koyu seçilir
+if [ -z "$TEMA" ]; then
+    TEMA=koyu
+    if grep -qs '^name=w10-light$' "$AYAR/plasmarc"; then TEMA=acik; fi
+    if [ "$HEP_EVET" = 0 ] && [ -t 0 ]; then
+        if [ "$TEMA" = koyu ]; then secenek="$(m "[K/a]" "[D/l]")"; else secenek="$(m "[k/A]" "[d/L]")"; fi
+        read -rp "$(m "Koyu tema mı, açık tema mı?" "Dark or light theme?") $secenek " cevap
+        case "$cevap" in
+            [KkDd]*) TEMA=koyu ;;
+            [AaLl]*) TEMA=acik ;;
+        esac
+    fi
+fi
+if [ "$TEMA" = acik ]; then STIL=w10-light RENK=W10Light; else STIL=w10-dark RENK=W10Dark; fi
 
 # --- Yedek -------------------------------------------------------------------
 YEDEK="$VERI/kde6-w10-yedek/$(date +%Y%m%d-%H%M%S)"
@@ -125,10 +145,13 @@ if [ "$KLASSY" = 1 ]; then
 fi
 
 # --- Dosyalar ----------------------------------------------------------------
-bilgi "$(m "Renk şemaları ve Plasma stili" "Color schemes and Plasma style")"
-mkdir -p "$VERI/color-schemes" "$VERI/plasma/desktoptheme/$STIL"
+bilgi "$(m "Renk şemaları ve Plasma stilleri" "Color schemes and Plasma styles")"
+mkdir -p "$VERI/color-schemes" "$VERI/plasma/desktoptheme"
 cp "$BURASI"/renk-semasi/*.colors "$VERI/color-schemes/"
-cp -r "$BURASI/plasma-stili/$STIL/." "$VERI/plasma/desktoptheme/$STIL/"
+for s in w10-dark w10-light; do
+    mkdir -p "$VERI/plasma/desktoptheme/$s"
+    cp -r "$BURASI/plasma-stili/$s/." "$VERI/plasma/desktoptheme/$s/"
+done
 
 bilgi "$(m "Plasmoid'ler" "Widgets")"
 for p in "$BURASI"/plasmoid/*/; do

@@ -1,0 +1,21 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "kde@paulmcauley.com",
+                "Name": "Paul A McAuley"
+            }
+        ],
+        "Category": "",
+        "Description": "Klassy Light (Paul A McAuley) based, task indicator at the bottom",
+        "EnabledByDefault": true,
+        "Id": "w10-light",
+        "License": "LGPL",
+        "Name": "W10 Light",
+        "Version": "1.0",
+        "Website": "https://github.com/paulmcauley/klassy",
+        "Name[tr]": "W10 Açık",
+        "Description[tr]": "Klassy Light (Paul A McAuley) tabanlı, görev çizgisi altta"
+    },
+    "X-Plasma-API": "5.0"
+}

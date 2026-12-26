@@ -4,6 +4,8 @@
 
 KDE Plasma 6 için Windows 10 görünümü. Fedora 45 ve Plasma 6.8 üzerinde denendi.
 
+![W10 Koyu tema](screenshots/dark.png)
+
 ## Kurulum
 
 ```bash
@@ -15,6 +17,7 @@ Betik değiştireceği ayarları önce `~/.local/share/kde6-w10-yedek/` altına 
 | Seçenek | Etkisi |
 |---|---|
 | `-y` | Soru sormaz |
+| `--koyu` / `--acik` | Koyu ya da açık temayı uygular. Verilmezse betik sorar |
 | `--klassysiz` | Klassy'yi kurmaz, ayarlarına dokunmaz |
 | `--panelsiz` | Panelin düzenini değiştirmez |
 
@@ -24,12 +27,21 @@ Sonunda paneli yeniden başlat:
 systemctl --user restart plasma-plasmashell.service
 ```
 
+İki tema da kurulur, yalnızca seçtiğin uygulanır. Sonradan açığa geçmek için:
+
+```bash
+plasma-apply-colorscheme W10Light
+plasma-apply-desktoptheme w10-light
+```
+
+Koyuya dönmek için `W10Dark` ve `w10-dark` kullan. Açık pencerelerle koyu görev çubuğu istersen `W10Light` ile `w10-dark` seç.
+
 ## İçindekiler
 
 | Yol | Ne yapar |
 |---|---|
 | `renk-semasi/` | W10 Koyu ve W10 Açık renk şemaları |
-| `plasma-stili/w10-dark/` | Panel, görev düğmeleri ve köşeli açılır pencereler |
+| `plasma-stili/` | W10 Koyu ve W10 Açık Plasma stilleri: panel, görev düğmeleri ve köşeli açılır pencereler |
 | `plasmoid/…baslat10` | Döşemeli başlat menüsü |
 | `plasmoid/…peek10` | İnce "masaüstünü göster" düğmesi, üzerinde bekleyince göz atma |
 | `plasmoid/…tepsi10` | Gizli tepsi simgeleri için küçük pencere |
@@ -52,7 +64,7 @@ Betik Klassy'nin `plasma6.6` dalını kullanır. Başka bir dal için: `KLASSY_D
 Bu proje [GPL-3.0-or-later](LICENSE) ile lisanslıdır. Başka projelerden türeyen parçalar kendi lisanslarını korur:
 
 - `baslat10`: [Zren/plasma-applet-tiledmenu](https://github.com/Zren/plasma-applet-tiledmenu) çatalı, GPL-2.0+. [huseyincangunduz/plasma-applet-tiledmenu](https://github.com/huseyincangunduz/plasma-applet-tiledmenu) deposunun `huso` dalından (`e27fbc3`) alındı, artık burada geliştiriliyor.
-- `plasma-stili/w10-dark`: Klassy Dark (Paul A McAuley) ve KDE'nin varsayılan Plasma stilinden türetildi, [LGPL](LICENSES/LGPL-2.1.txt).
+- `plasma-stili/`: Klassy Dark ve Klassy Light (Paul A McAuley) ve KDE'nin varsayılan Plasma stilinden türetildi, [LGPL](LICENSES/LGPL-2.1.txt).
 - Renk şemaları KDE Breeze şablonuna dayanır, LGPL-2.0-or-later.
 
 Windows, Microsoft'un ticari markasıdır. Bu proje Microsoft ile bağlantılı değildir, logo, simge ya da font içermez.
