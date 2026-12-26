@@ -461,11 +461,11 @@ msgstr "Yeni Grup"
 
 #: ../contents/ui/TileGrid.qml
 msgid "Unlock Tiles"
-msgstr "Kilitsizken Döşeme"
+msgstr "Izgaraları düzenlenebilir yap"
 
 #: ../contents/ui/TileGrid.qml
 msgid "Lock Tiles"
-msgstr "Kilit Döşemesi"
+msgstr "Döşemeleri kilitle"
 
 #: ../contents/ui/TileGrid.qml
 msgctxt "default group label"
