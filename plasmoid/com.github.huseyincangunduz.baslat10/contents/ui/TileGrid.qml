@@ -13,6 +13,9 @@ DropArea {
 	property int cellBoxSize: cellMargin + cellSize + cellMargin
 	property int hoverOutlineSize: 2 * Screen.devicePixelRatio
 
+	// The popup's color, not config's: that one is sometimes black.
+	readonly property color defaultTileColor: plasmoid.configuration.defaultTileColor || Kirigami.Theme.backgroundColor
+
 	property int minColumns: Math.floor(width / cellBoxSize)
 	property int minRows: Math.floor(height / cellBoxSize)
 
@@ -436,7 +439,9 @@ DropArea {
 	}
 
 	function getTileLabel(tile) {
-		if (tile.url) {
+		if (tile.tileType == "calendar" || tile.tileType == "media") {
+			return tile.label || ""
+		} else if (tile.url) {
 			var app = appsModel.tileGridModel.getApp(tile.url)
 			var labelText = tile.label || app.display || app.url || ""
 			return labelText
@@ -604,6 +609,10 @@ DropArea {
 					}
 				}
 
+				LiveTileMenu {
+					visible: !plasmoid.configuration.tilesLocked
+				}
+
 				TileGridPresets {
 					id: tileGridPresets
 					visible: !plasmoid.configuration.tilesLocked
@@ -734,7 +743,7 @@ DropArea {
 		var removedCount = 0
 		for (var i = tileModel.length - 1; i >= 0; i--) {
 			var tile = tileModel[i]
-			if (tile.url == url) {
+			if (isAppTile(tile, url)) {
 				removedCount += 1
 				tileModel.splice(i, 1) // remove 1 item at index
 			}
@@ -785,10 +794,74 @@ DropArea {
 		return tile
 	}
 
+	//--- Live tiles
+	// Apps offered in the "Open on Click" menu. Any other app can be entered in the tile editor.
+	readonly property var liveTileApps: ({
+		calendar: [
+			"org.kde.korganizer.desktop",
+			"org.kde.merkuro.calendar.desktop",
+			"org.gnome.Calendar.desktop",
+			"org.kde.kontact.desktop",
+			"org.mozilla.thunderbird.desktop",
+			"net.thunderbird.Thunderbird.desktop",
+			"thunderbird.desktop",
+			"org.gnome.Evolution.desktop",
+			"org.kde.kmail2.desktop",
+		],
+		media: [
+			"org.kde.elisa.desktop",
+			"spotify.desktop",
+			"com.spotify.Client.desktop",
+			"org.strawberrymusicplayer.strawberry.desktop",
+			"org.gnome.Rhythmbox3.desktop",
+			"vlc.desktop",
+			"org.videolan.VLC.desktop",
+			"org.kde.haruna.desktop",
+		],
+	})
+
+	function installedApps(urls) {
+		var names = {}
+		for (var i = 0; i < appsModel.allAppsModel.count; i++) {
+			var app = appsModel.allAppsModel.get(i)
+			if (app && app.favoriteId) {
+				names[Utils.parseDropUrl(app.favoriteId)] = app.name
+			}
+		}
+		return urls.filter(function(url) {
+			return url in names
+		}).map(function(url) {
+			return { url: url, name: names[url] }
+		})
+	}
+
+	function setTileUrl(tile, url) {
+		tile.url = url
+		tileGrid.tileModelChanged()
+	}
+
+	function addLiveTile(tileType, label, x, y) {
+		var pos = { x: x, y: y }
+		if (x + 2 > columns || hits(x, y, 2, 2)) {
+			pos = findOpenPos(2, 2)
+		}
+		// The media tile shows the app that is playing, unless the user chooses an app.
+		var apps = tileType == "calendar" ? installedApps(liveTileApps.calendar) : []
+		return addTile(pos.x, pos.y, {
+			tileType: tileType,
+			label: label, // Used to sort the tiles of a group.
+			url: apps.length > 0 ? apps[0].url : "",
+		})
+	}
+
+	function isAppTile(tile, url) {
+		return tile.url == url && tile.tileType != "calendar" && tile.tileType != "media"
+	}
+
 	function hasAppTile(url) {
 		for (var i = 0; i < tileModel.length; i++) {
 			var tile = tileModel[i]
-			if (tile.url == url) {
+			if (isAppTile(tile, url)) {
 				return true
 			}
 		}

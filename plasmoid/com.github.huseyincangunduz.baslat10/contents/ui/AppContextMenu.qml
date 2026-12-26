@@ -64,7 +64,7 @@ Item {
 
 			function addPinToMenuAction(favoriteId) {
 				var menuItem = menu.newMenuItem()
-				if (tileGrid.hasAppTile(favoriteId)) {
+				if (root.tileIndex >= 0 || tileGrid.hasAppTile(favoriteId)) {
 					menuItem.text = i18n("Unpin from Menu")
 					menuItem.icon = "list-remove"
 					menuItem.clicked.connect(function() {
@@ -109,6 +109,36 @@ Item {
 						Qt.callLater(tileGrid.resizeTile, tile, size.w, size.h)
 					})
 					subMenu.addMenuItem(sizeItem)
+				})
+			}
+
+			// Choose which app a live tile opens.
+			function addOpenOnClickMenu(tile) {
+				var openItem = menu.newMenuItem()
+				openItem.text = i18n("Open on Click")
+				openItem.icon = "document-open"
+				menu.addMenuItem(openItem)
+
+				var choices = tileGrid.installedApps(tileGrid.liveTileApps[tile.tileType])
+				var isListed = choices.some(function(app) { return app.url == tile.url })
+				if (tile.url && !isListed) { // Entered in the tile editor
+					choices.push({ url: tile.url, name: tile.url })
+				}
+				choices.unshift({
+					url: "",
+					name: tile.tileType == "media" ? i18n("The app that is playing") : i18n("Nothing"),
+				})
+
+				var subMenu = subMenuComponent.createObject(menu, { visualParent: openItem.action })
+				choices.forEach(function(choice) {
+					var choiceItem = Qt.createQmlObject("import org.kde.plasma.extras as PlasmaExtras; PlasmaExtras.MenuItem {}", subMenu)
+					choiceItem.text = choice.name
+					choiceItem.checkable = true
+					choiceItem.checked = (tile.url || "") == choice.url
+					choiceItem.clicked.connect(function() {
+						Qt.callLater(tileGrid.setTileUrl, tile, choice.url)
+					})
+					subMenu.addMenuItem(choiceItem)
 				})
 			}
 

@@ -88,6 +88,8 @@ Item {
 			if (mouse.button == Qt.LeftButton) {
 				if (tileEditorView && tileEditorView.tile) {
 					openTileEditor()
+				} else if (liveTileLoader.item) {
+					liveTileLoader.item.activate()
 				} else if (modelData.url) {
 					appsModel.tileGridModel.runApp(modelData.url)
 				}
@@ -95,6 +97,14 @@ Item {
 				contextMenu.open(mouse.x, mouse.y)
 			}
 		}
+	}
+
+	// Above tileMouseArea, so that the media buttons can be clicked.
+	Loader {
+		id: liveTileLoader
+		anchors.fill: parent
+		anchors.margins: cellMargin
+		source: appObj.isLive ? (modelData.tileType == "media" ? "LiveTileMedia.qml" : "LiveTileCalendar.qml") : ""
 	}
 
 	// The tile follows the mouse (drag.target), so only the internal drag events
@@ -123,7 +133,7 @@ Item {
 	QQC2.ToolTip {
 		id: control
 		visible: tileItemView.hovered && !(dragActive || contextMenu.opened) && appObj.tile.w == 1 && appObj.tile.h == 1
-		text: appObj.labelText
+		text: liveTileLoader.item ? liveTileLoader.item.toolTipText : appObj.labelText
 		delay: 0
 		x: parent.width + rightPadding
 		y: (parent.height - height) / 2
@@ -157,7 +167,13 @@ Item {
 				}
 			}
 
-			appObj.addActionList(menu)
+			if (appObj.isLive) {
+				if (!plasmoid.configuration.tilesLocked) {
+					menu.addOpenOnClickMenu(tileGrid.tileModel[index])
+				}
+			} else {
+				appObj.addActionList(menu)
+			}
 
 			if (!plasmoid.configuration.tilesLocked) {
 				if (modelData.tileType == "group") {

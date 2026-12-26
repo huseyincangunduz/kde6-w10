@@ -6,9 +6,10 @@ QtObject {
 	property var tile: null
 
 	readonly property bool isGroup: tile && tile.tileType == "group"
+	readonly property bool isLive: !!tile && (tile.tileType == "calendar" || tile.tileType == "media")
 	readonly property bool isLauncher: !isGroup
 
-	readonly property color defaultBackgroundColor: isGroup ? "transparent" : config.defaultTileColor
+	readonly property color defaultBackgroundColor: isGroup ? "transparent" : tileGrid.defaultTileColor
 	readonly property bool defaultShowIcon: isGroup ? false : true
 	readonly property int defaultTileW: isGroup ? 6 : 2
 	readonly property int defaultTileH: isGroup ? 1 : 2

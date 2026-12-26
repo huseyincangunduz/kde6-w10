@@ -522,3 +522,31 @@ msgstr ""
 #: ../contents/ui/AppContextMenu.qml
 msgid "Large"
 msgstr ""
+
+#: ../contents/ui/LiveTileMenu.qml
+msgid "Add Live Tile"
+msgstr ""
+
+#: ../contents/ui/LiveTileMenu.qml
+msgid "Calendar"
+msgstr ""
+
+#: ../contents/ui/LiveTileMenu.qml
+msgid "Media"
+msgstr ""
+
+#: ../contents/ui/LiveTileMedia.qml
+msgid "Nothing is playing"
+msgstr ""
+
+#: ../contents/ui/AppContextMenu.qml
+msgid "Open on Click"
+msgstr ""
+
+#: ../contents/ui/AppContextMenu.qml
+msgid "The app that is playing"
+msgstr ""
+
+#: ../contents/ui/AppContextMenu.qml
+msgid "Nothing"
+msgstr ""

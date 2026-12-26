@@ -67,7 +67,7 @@ Rectangle {
 
 	Kirigami.Icon {
 		id: icon
-		visible: appObj.showIcon
+		visible: appObj.showIcon && !appObj.isLive
 		source: appObj.iconSource
 		anchors.verticalCenter: parent.verticalCenter
 		anchors.horizontalCenter: parent.horizontalCenter
@@ -81,7 +81,7 @@ Rectangle {
 
 	PlasmaComponents3.Label {
 		id: label
-		visible: appObj.showLabel
+		visible: appObj.showLabel && !appObj.isLive
 		text: appObj.labelText
 		anchors.top: parent.top
 		anchors.bottom: parent.bottom

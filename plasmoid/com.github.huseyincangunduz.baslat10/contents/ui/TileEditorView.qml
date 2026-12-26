@@ -63,12 +63,14 @@ ColumnLayout {
 
 			TileEditorField {
 				// visible: appObj.isLauncher
-				title: i18n("Url")
+				title: appObj.isLive ? i18n("Open on Click") : i18n("Url")
+				placeholderText: appObj.isLive ? "org.kde.korganizer.desktop" : ""
 				key: 'url'
 			}
 
 			TileEditorField {
 				id: labelField
+				visible: !appObj.isLive
 				title: i18n("Label")
 				placeholderText: appObj.appLabel
 				key: 'label'
@@ -77,6 +79,7 @@ ColumnLayout {
 
 			TileEditorField {
 				id: iconField
+				visible: !appObj.isLive
 				title: i18n("Icon")
 				// placeholderText: appObj.appIcon ? appObj.appIcon.toString() : ''
 				key: 'icon'

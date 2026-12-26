@@ -533,3 +533,31 @@ msgstr "Geniş"
 #: ../contents/ui/AppContextMenu.qml
 msgid "Large"
 msgstr "Büyük"
+
+#: ../contents/ui/LiveTileMenu.qml
+msgid "Add Live Tile"
+msgstr "Canlı Döşeme Ekle"
+
+#: ../contents/ui/LiveTileMenu.qml
+msgid "Calendar"
+msgstr "Takvim"
+
+#: ../contents/ui/LiveTileMenu.qml
+msgid "Media"
+msgstr "Medya"
+
+#: ../contents/ui/LiveTileMedia.qml
+msgid "Nothing is playing"
+msgstr "Çalan bir şey yok"
+
+#: ../contents/ui/AppContextMenu.qml
+msgid "Open on Click"
+msgstr "Tıklayınca aç"
+
+#: ../contents/ui/AppContextMenu.qml
+msgid "The app that is playing"
+msgstr "Çalan uygulama"
+
+#: ../contents/ui/AppContextMenu.qml
+msgid "Nothing"
+msgstr "Hiçbir şey"
