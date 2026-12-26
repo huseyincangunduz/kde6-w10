@@ -40,7 +40,6 @@ DropArea {
 	property int dropOffsetY: 0
 	readonly property int dropWidth: draggedItem ? draggedItem.w : addedItem ? addedItem.w : 0
 	readonly property int dropHeight: draggedItem ? draggedItem.h : addedItem ? addedItem.h : 0
-	property bool canDrop: false
 	readonly property bool hasDrag: tileGrid.editing && dropHoverX >= 0 && dropHoverY >= 0
 	readonly property bool isDraggingGroup: hasDrag && draggedItem && draggedItem.tileType == "group"
 	readonly property var draggedGroupRect: {
@@ -70,7 +69,7 @@ DropArea {
 		if (draggedItem) {
 			dragTick(drop) // The last move event might not have been delivered yet.
 		}
-		var hasValidTarget = canDrop && dropHoverX >= 0 && dropHoverY >= 0
+		var hasValidTarget = dropHoverX >= 0 && dropHoverY >= 0
 		if (draggedItem) {
 			var movedTile = draggedItem
 			var cellX = dropHoverX
@@ -81,11 +80,11 @@ DropArea {
 				Qt.callLater(moveTile, movedTile, cellX, cellY)
 			}
 		} else if (addedItem && hasValidTarget) {
-			addedItem.x = dropHoverX
-			addedItem.y = dropHoverY
-			tileGrid.tileModel.push(addedItem)
-			tileGrid.tileModelChanged()
+			var newItem = addedItem
+			var newX = dropHoverX
+			var newY = dropHoverY
 			tileGrid.resetDrag()
+			insertTile(newItem, newX, newY)
 		} else {
 			tileGrid.resetDrag()
 		}
@@ -163,59 +162,35 @@ DropArea {
 		}
 	}
 
-	function moveGroup(groupTile, deltaX, deltaY) {
-		var area = getGroupAreaRect(groupTile)
-
-		// Move tiles below group label
-		for (var i = 0; i < tileModel.length; i++) {
-			var tile = tileModel[i]
-			if (tileWithin(tile, area.x1, area.y1, area.x2, area.y2)) {
-				tile.x += deltaX
-				tile.y += deltaY
-			}
-		}
-
-		// We call this in moveTile so no need to duplicate work.
-		// tileGrid.tileModelChanged()
-	}
-
-	function moveTile(tile, cellX, cellY) {
-		if (tile.tileType == "group") {
-			moveGroup(tile, cellX - tile.x, cellY - tile.y)
-		}
-		tile.x = cellX
-		tile.y = cellY
-		tileGrid.tileModelChanged()
-	}
-
-	// Resize a tile like Windows 10 does: it moves left if it would not fit
-	// on the right, and the tiles it would cover are pushed down.
-	function resizeTile(tile, w, h) {
-		if (w > columns || (tile.w == w && tile.h == h)) {
-			return
-		}
-
-		// Remember where everything was, to keep the tiles in the same vertical order.
-		var entries = tileModel.map(function(t) {
+	// Remember where everything is before a tile is placed,
+	// so pushAway() can keep the other tiles in the same vertical order.
+	function getTilePositions() {
+		return tileModel.map(function(tile) {
 			return {
-				tile: t,
-				y: t.y,
-				bottom: t.y + t.h,
-				contents: t.tileType == "group" ? getTilesInArea(getGroupAreaRect(t)) : [],
+				tile: tile,
+				y: tile.y,
+				bottom: tile.y + tile.h,
+				contents: tile.tileType == "group" ? getTilesInArea(getGroupAreaRect(tile)) : [],
 			}
 		})
+	}
 
+	// Push down every tile that is covered by the placed ones, like Windows 10 does.
+	// positions: getTilePositions() from before the change
+	// placedTiles: the tiles that stay where they were put
+	// areas: the { x, y, w, h } areas that have to be free
+	function pushAway(positions, placedTiles, areas) {
 		function sharesColumn(a, b) {
 			return a.x < b.x + b.w && b.x < a.x + a.w
 		}
 
 		function pushDown(entry, newY) {
 			var pushed = entry.tile
-			if (pushed === tile || newY <= pushed.y) {
+			if (placedTiles.indexOf(pushed) >= 0 || newY <= pushed.y) {
 				return
 			}
 			pushed.y = newY
-			entries.forEach(function(other) {
+			positions.forEach(function(other) {
 				if (entry.contents.indexOf(other.tile) >= 0) {
 					// The contents of a group move together with its label.
 					pushDown(other, other.y + newY - entry.y)
@@ -226,14 +201,63 @@ DropArea {
 			})
 		}
 
+		var bottom = areas.reduce(function(max, area) { return Math.max(max, area.y + area.h) }, 0)
+		positions.forEach(function(entry) {
+			var isCovered = areas.some(function(area) {
+				return entry.bottom > area.y && entry.y < area.y + area.h && sharesColumn(entry.tile, area)
+			})
+			if (isCovered) {
+				pushDown(entry, bottom)
+			}
+		})
+	}
+
+	function moveTile(tile, cellX, cellY) {
+		var deltaX = cellX - tile.x
+		var deltaY = cellY - tile.y
+		if (deltaX == 0 && deltaY == 0) {
+			return
+		}
+
+		var positions = getTilePositions()
+		var movedTiles = [tile]
+		var areas = [tile]
+		if (tile.tileType == "group") {
+			// Move the tiles below the group label too.
+			var rect = getGroupAreaRect(tile)
+			var contents = getTilesInArea(rect)
+			if (contents.length > 0) {
+				movedTiles = movedTiles.concat(contents)
+				areas = movedTiles.concat([{ x: rect.x1 + deltaX, y: rect.y1 + deltaY, w: rect.w, h: rect.h }])
+			}
+		}
+		movedTiles.forEach(function(movedTile) {
+			movedTile.x += deltaX
+			movedTile.y += deltaY
+		})
+		pushAway(positions, movedTiles, areas)
+		tileGrid.tileModelChanged()
+	}
+
+	function insertTile(tile, cellX, cellY) {
+		var positions = getTilePositions()
+		tile.x = cellX
+		tile.y = cellY
+		tileModel.push(tile)
+		pushAway(positions, [tile], [tile])
+		tileGrid.tileModelChanged()
+	}
+
+	// The tile moves left if the new size would not fit on the right.
+	function resizeTile(tile, w, h) {
+		if (w > columns || (tile.w == w && tile.h == h)) {
+			return
+		}
+		var positions = getTilePositions()
 		tile.x = Math.max(0, Math.min(tile.x, columns - w))
 		tile.w = w
 		tile.h = h
-		entries.forEach(function(entry) {
-			if (entry.bottom > tile.y && entry.y < tile.y + h && sharesColumn(entry.tile, tile)) {
-				pushDown(entry, tile.y + h)
-			}
-		})
+		pushAway(positions, [tile], [tile])
 		tileGrid.tileModelChanged()
 	}
 
@@ -323,7 +347,6 @@ DropArea {
 
 		dropHoverX = Math.max(0, Math.min(modelX, columns - dropWidth))
 		dropHoverY = Math.max(0, modelY)
-		canDrop = !hits(dropHoverX, dropHoverY, dropWidth, dropHeight)
 	}
 
 	property var hitBox: [] // hitBox[y][x]
@@ -564,11 +587,7 @@ DropArea {
 						anchors.margins: cellMargin
 						color: {
 							if (cellItem.tileHovered) {
-								if (canDrop) {
-									return "#88336699"
-								} else {
-									return "#88880000"
-								}
+								return "#88336699"
 							} else if (cellItem.groupAreaHovered) {
 								return "#8848395d" // purple
 							} else {
