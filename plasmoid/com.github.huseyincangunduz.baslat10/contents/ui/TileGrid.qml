@@ -64,13 +64,19 @@ DropArea {
 	}
 	onDropped: function(drop) {
 		// console.log('onDropped', drop)
+		if (draggedItem) {
+			dragTick(drop) // The last move event might not have been delivered yet.
+		}
 		var hasValidTarget = canDrop && dropHoverX >= 0 && dropHoverY >= 0
 		if (draggedItem) {
-			// Internal tile moves are handled directly in TileItem.Drag.onActiveChanged
-			addedItem.x = dropHoverX
-			addedItem.y = dropHoverY
-			tileGrid.tileModelChanged()
+			var movedTile = draggedItem
+			var cellX = dropHoverX
+			var cellY = dropHoverY
 			tileGrid.resetDrag()
+			if (hasValidTarget) {
+				// Moving recreates every TileItem, so let the dropped one finish first.
+				Qt.callLater(moveTile, movedTile, cellX, cellY)
+			}
 		} else if (addedItem && hasValidTarget) {
 			addedItem.x = dropHoverX
 			addedItem.y = dropHoverY

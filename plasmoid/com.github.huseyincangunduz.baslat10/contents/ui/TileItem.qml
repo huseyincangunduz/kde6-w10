@@ -97,34 +97,25 @@ Item {
 		}
 	}
 
-	Drag.dragType: Drag.Automatic
+	// The tile follows the mouse (drag.target), so only the internal drag events
+	// are needed to tell the grid's DropArea where the tile is.
+	Drag.dragType: Drag.Internal
 	Drag.proposedAction: Qt.MoveAction
+	// Half a cell from the top left corner, so the tile snaps to the nearest cell.
+	Drag.hotSpot.x: cellBoxSize / 2
+	Drag.hotSpot.y: cellBoxSize / 2
 
-	// We use this drag pattern to use the internal drag with events.
-	// https://stackoverflow.com/a/24729837/947742
 	readonly property bool dragActive: tileMouseArea.drag.active
-	Drag.onActiveChanged: function(dragActive) {
-		console.debug('tileItem DragActiveChanged', dragActive)
+	onDragActiveChanged: {
 		if (dragActive) {
-			// console.log("drag started")
-			// console.log('onDragStarted', JSON.stringify(modelData), index, tileModel.length)
 			tileGrid.startDrag(index)
 			tileMouseArea.suppressClickAfterDrag = true
-			// tileGrid.dropOffsetX = 0
-			// tileGrid.dropOffsetY = 0
 			tileItem.z = 1
 			Drag.start()
 		} else {
-			console.log("drag finished")
-			if (tileGrid.draggedItem) {
-				var cellX = Math.max(0, Math.min(Math.floor(tileItem.x / cellBoxSize), tileGrid.columns - modelData.w))
-				var cellY = Math.max(0, Math.floor(tileItem.y / cellBoxSize))
-				if (!tileGrid.hits(cellX, cellY, modelData.w, modelData.h)) {
-					console.log('moveTile to', cellX, cellY)
-					tileGrid.moveTile(tileGrid.draggedItem, cellX, cellY)
-				}
-			}
+			Drag.drop() // Calls tileGrid.onDropped if the tile is over the grid.
 			tileGrid.resetDrag()
+			// Dragging broke the x/y bindings. Snap to the new cell, or back to the old one.
 			Qt.callLater(tileItem.fixCoordinateBindings)
 		}
 	}
