@@ -11,15 +11,16 @@ Item {
 	}
 
 	//--- Sizes
-	readonly property int panelIconSize: 24 * Screen.devicePixelRatio
-	readonly property int flatButtonSize: plasmoid.configuration.sidebarButtonSize * Screen.devicePixelRatio
-	readonly property int flatButtonIconSize: plasmoid.configuration.sidebarIconSize * Screen.devicePixelRatio
+	// Don't multiply by Screen.devicePixelRatio: Plasma 6 already scales everything.
+	readonly property int panelIconSize: 24
+	readonly property int flatButtonSize: plasmoid.configuration.sidebarButtonSize
+	readonly property int flatButtonIconSize: plasmoid.configuration.sidebarIconSize
 	readonly property int sidebarWidth: flatButtonSize
-	readonly property int sidebarMinOpenWidth: 200 * Screen.devicePixelRatio
-	readonly property int sidebarRightMargin: 4 * Screen.devicePixelRatio
-	readonly property int sidebarPopupButtonSize: plasmoid.configuration.sidebarPopupButtonSize * Screen.devicePixelRatio
-	readonly property int appListWidth: plasmoid.configuration.appListWidth * Screen.devicePixelRatio
-	readonly property int tileEditorMinWidth: Math.max(350, 350 * Screen.devicePixelRatio)
+	readonly property int sidebarMinOpenWidth: 200
+	readonly property int sidebarRightMargin: 4
+	readonly property int sidebarPopupButtonSize: plasmoid.configuration.sidebarPopupButtonSize
+	readonly property int appListWidth: plasmoid.configuration.appListWidth
+	readonly property int tileEditorMinWidth: 350
 	readonly property int minimumHeight: flatButtonSize * 5 // Issue #125
 
 	property bool showSearch: false
@@ -40,22 +41,22 @@ Item {
 	readonly property int cellBoxUnits: 80
 	readonly property int cellMarginUnits: plasmoid.configuration.tileMargin
 	readonly property int cellSizeUnits: cellBoxUnits - cellMarginUnits*2
-	readonly property int cellSize: cellSizeUnits * tileScale * Screen.devicePixelRatio
-	readonly property real cellMargin: cellMarginUnits * tileScale * Screen.devicePixelRatio
+	readonly property int cellSize: cellSizeUnits * tileScale
+	readonly property real cellMargin: cellMarginUnits * tileScale
 	readonly property real cellPushedMargin: cellMargin * 2
 	readonly property int cellBoxSize: cellMargin + cellSize + cellMargin
 	readonly property int tileGridWidth: plasmoid.configuration.favGridCols * cellBoxSize
 
-	readonly property int favCellWidth: 60 * Screen.devicePixelRatio
-	readonly property int favCellPushedMargin: 5 * Screen.devicePixelRatio
-	readonly property int favCellPadding: 3 * Screen.devicePixelRatio
+	readonly property int favCellWidth: 60
+	readonly property int favCellPushedMargin: 5
+	readonly property int favCellPadding: 3
 	readonly property int favColWidth: ((favCellWidth + favCellPadding * 2) * 2) // = 132 (Medium Size)
-	readonly property int favViewDefaultWidth: (favColWidth * 3) * Screen.devicePixelRatio
-	readonly property int favSmallIconSize: 32 * Screen.devicePixelRatio
-	readonly property int favMediumIconSize: 72 * Screen.devicePixelRatio
+	readonly property int favViewDefaultWidth: (favColWidth * 3)
+	readonly property int favSmallIconSize: 32
+	readonly property int favMediumIconSize: 72
 	readonly property int favGridWidth: (plasmoid.configuration.favGridCols/2) * favColWidth
 
-	readonly property int searchFieldHeight: plasmoid.configuration.searchFieldHeight * Screen.devicePixelRatio
+	readonly property int searchFieldHeight: plasmoid.configuration.searchFieldHeight
 
 	readonly property int popupWidth: {
 		if (plasmoid.configuration.fullscreen) {
@@ -68,17 +69,11 @@ Item {
 		if (plasmoid.configuration.fullscreen) {
 			return Screen.desktopAvailableHeight
 		} else {
-			// implicit Math.floor() when cast as int
-			var dPR = Screen.devicePixelRatio
-			var pH3 = plasmoid.configuration.popupHeight
-			var pH4 = pH3 * dPR
-			var pH5 = Math.floor(pH4)
-			// console.log('pH.get', 'dPR='+dPR, 'pH3='+pH3, 'pH4='+pH4, 'pH5='+pH5)
-			return pH5
+			return plasmoid.configuration.popupHeight
 		}
 	}
 	
-	readonly property int menuItemHeight: plasmoid.configuration.menuItemHeight * Screen.devicePixelRatio
+	readonly property int menuItemHeight: plasmoid.configuration.menuItemHeight
 	
 	readonly property int searchFilterRowHeight: {
 		if (plasmoid.configuration.appListWidth >= 310) {

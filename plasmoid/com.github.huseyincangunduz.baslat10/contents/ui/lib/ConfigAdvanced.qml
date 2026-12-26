@@ -115,7 +115,7 @@ ColumnLayout {
 						border.color: parent.activeFocus ? systemPalette.highlight : "transparent"
 						border.width: 1
 					}
-					Layout.preferredWidth: 200 * Kirigami.Units.devicePixelRatio
+					Layout.preferredWidth: 200
 					font.bold: !isDefault
 				}
 				QQC2.TextField {
@@ -129,7 +129,7 @@ ColumnLayout {
 						border.color: parent.activeFocus ? systemPalette.highlight : "transparent"
 						border.width: 1
 					}
-					Layout.preferredWidth: 80 * Kirigami.Units.devicePixelRatio
+					Layout.preferredWidth: 80
 				}
 				Loader {
 					id: valueControlLoader

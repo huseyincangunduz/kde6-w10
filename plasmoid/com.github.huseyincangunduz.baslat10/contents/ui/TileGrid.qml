@@ -7,11 +7,11 @@ import "Utils.js" as Utils
 DropArea {
 	id: tileGrid
 
-	property int cellSize: 60 * Screen.devicePixelRatio
-	property real cellMargin: 3 * Screen.devicePixelRatio
-	property real cellPushedMargin: 6 * Screen.devicePixelRatio
+	property int cellSize: 60
+	property real cellMargin: 3
+	property real cellPushedMargin: 6
 	property int cellBoxSize: cellMargin + cellSize + cellMargin
-	property int hoverOutlineSize: 2 * Screen.devicePixelRatio
+	property int hoverOutlineSize: 2
 
 	// The popup's color, not config's: that one is sometimes black.
 	readonly property color defaultTileColor: plasmoid.configuration.defaultTileColor || Kirigami.Theme.backgroundColor

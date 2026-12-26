@@ -20,7 +20,7 @@ KCM.SimpleKCM {
 	// A rough guess is 128+24+180+10+360+24+20 = 746px
 	// TabSidebar=128x, Padding=24px, Labels=180px, Spacing=10px, Controls=360px, Padding=24px, Scrollbar=20px
 	// However the default is only 720px. So we'll set it to a 800px minimum to avoid wideMode=false
-	property int wideModeMinWidth: 800 * Screen.devicePixelRatio
+	property int wideModeMinWidth: 800
 	Window.onWindowChanged: {
 		if (Window.window) {
 			Window.window.visibleChanged.connect(function(){

@@ -14,7 +14,7 @@ T.ScrollBar {
 	z: 1
 	x: scrollView.width - width
 	height: scrollView.height
-	implicitWidth: 9 * Screen.devicePixelRatio
+	implicitWidth: 9
 	orientation: Qt.Vertical
 	minimumSize: 0.08
 	hoverEnabled: true
@@ -26,7 +26,7 @@ T.ScrollBar {
 		Rectangle {
 			anchors.right: parent.right
 			height: parent.height
-			width: (scrollBar.expanded ? 8 : 3) * Screen.devicePixelRatio
+			width: (scrollBar.expanded ? 8 : 3)
 			color: Kirigami.Theme.textColor
 			opacity: scrollBar.pressed ? 0.8 : scrollBar.expanded ? 0.6 : 0.4
 			Behavior on width { NumberAnimation { duration: 100 } }

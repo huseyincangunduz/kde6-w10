@@ -17,10 +17,10 @@ Rectangle {
 	}
 	gradient: appObj.backgroundGradient ? tileGradient.createObject(tileItemView) : null
 
-	readonly property int tilePadding: 4 * Screen.devicePixelRatio
-	readonly property int smallIconSize: 24 * Screen.devicePixelRatio
-	readonly property int mediumIconSize: 60 * Screen.devicePixelRatio
-	readonly property int largeIconSize: 84 * Screen.devicePixelRatio
+	readonly property int tilePadding: 4
+	readonly property int smallIconSize: 24
+	readonly property int mediumIconSize: 60
+	readonly property int largeIconSize: 84
 
 	readonly property int labelAlignment: appObj.isGroup ? config.groupLabelAlignment : config.tileLabelAlignment
 
