@@ -1,0 +1,18 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Category": "Windows and Tasks",
+        "Description": "Thin show desktop button, like in Windows 10",
+        "Description[tr]": "Windows 10'daki gibi ince masaüstünü göster düğmesi",
+        "Icon": "user-desktop",
+        "Id": "com.github.huseyincangunduz.peek10",
+        "License": "GPL-2.0+",
+        "Name": "W10 Peek",
+        "Name[tr]": "W10 Masaüstünü Göster",
+        "Version": "1.1"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-Provides": [
+        "org.kde.plasma.windowmanagement"
+    ]
+}

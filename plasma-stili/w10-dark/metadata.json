@@ -1,0 +1,21 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "kde@paulmcauley.com",
+                "Name": "Paul A McAuley"
+            }
+        ],
+        "Category": "",
+        "Description": "Klassy Dark (Paul A McAuley) based, task indicator at the bottom",
+        "EnabledByDefault": true,
+        "Id": "w10-dark",
+        "License": "LGPL",
+        "Name": "W10 Dark",
+        "Version": "1.4",
+        "Website": "https://github.com/paulmcauley/klassy",
+        "Name[tr]": "W10 Koyu",
+        "Description[tr]": "Klassy Dark (Paul A McAuley) tabanlı, görev çizgisi altta"
+    },
+    "X-Plasma-API": "5.0"
+}
