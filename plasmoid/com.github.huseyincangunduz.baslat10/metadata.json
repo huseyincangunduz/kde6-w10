@@ -7,7 +7,7 @@
 				"Name": "Hüseyin Can Gündüz"
 			}
 		],
-		"BugReportUrl": "https://github.com/Zren/plasma-applet-tiledmenu/issues",
+		"BugReportUrl": "https://github.com/huseyincangunduz/kde6-w10/issues",
 		"Category": "Application Launchers",
 		"Description": "A menu based on Windows 10's Start Menu.",
 		"Description[es]": "Menú basado en el menú de inicio de Windows 10",
@@ -40,8 +40,8 @@
 		"Name[sl]": "Meni s ploščicami",
 		"Name[tr]": "W10 Döşeli Menü",
 		"Name[zh_TW]": "方塊磚選單",
-		"Version": "46",
-		"Website": "https://github.com/Zren/plasma-applet-tiledmenu"
+		"Version": "47",
+		"Website": "https://github.com/huseyincangunduz/kde6-w10"
 	},
 	"X-Plasma-API-Minimum-Version": "6.0",
 	"X-Plasma-Provides": [

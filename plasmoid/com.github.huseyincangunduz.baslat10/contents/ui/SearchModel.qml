@@ -79,7 +79,9 @@ Item {
 	function isFilter(runnerId) {
 		return filters.length == 1 && filters[0] == runnerId
 	}
-	property bool isDefaultFilter: filters == defaultFilters
+	// Compare the contents: == on two arrays only checks if they are the same object.
+	property bool isDefaultFilter: filters.length == defaultFilters.length
+		&& filters.every(function(runnerId) { return defaultFiltersContains(runnerId) })
 	property bool isAppsFilter: isFilter('services')
 	property bool isFileFilter: isFilter('baloosearch')
 	property bool isBookmarksFilter: isFilter('bookmarks')

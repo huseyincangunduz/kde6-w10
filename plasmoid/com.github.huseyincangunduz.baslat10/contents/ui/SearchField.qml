@@ -18,7 +18,8 @@ PlasmaComponents3.TextField {
 		} else if (search.isBookmarksFilter) {
 			return i18n("Search Bookmarks")
 		} else {
-			return i18nc("Search [krunnerName, krunnerName, ...], ", "Search %1", search.filters.toString())
+			// Don't show internal KRunner plugin ids to the user.
+			return i18n("Search")
 		}
 	}
 	property int topMargin: 0

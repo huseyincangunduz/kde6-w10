@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: tiledmenu\n"
-"Report-Msgid-Bugs-To: https://github.com/Zren/plasma-applet-tiledmenu\n"
+"Report-Msgid-Bugs-To: https://github.com/huseyincangunduz/kde6-w10/issues\n"
 "POT-Creation-Date: 2024-03-14 04:37-0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
@@ -485,4 +485,20 @@ msgstr ""
 
 #: ../contents/ui/TileItem.qml
 msgid "Sort Tiles"
+msgstr ""
+
+#: ../contents/ui/config/ConfigGeneral.qml
+msgid "Unknown"
+msgstr ""
+
+#: ../contents/ui/config/ConfigGeneral.qml
+msgid "Preset Image Cache"
+msgstr ""
+
+#: ../contents/ui/config/ConfigGeneral.qml
+msgid "Leave empty for ~/.cache"
+msgstr ""
+
+#: ../contents/ui/config/ConfigGeneral.qml
+msgid "Right Click Menu"
 msgstr ""
