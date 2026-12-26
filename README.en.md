@@ -1,0 +1,58 @@
+# kde6-w10
+
+[Türkçe](README.md)
+
+A Windows 10 look for KDE Plasma 6. Tested on Fedora 45 with Plasma 6.8.
+
+## Installation
+
+```bash
+./setup.sh
+```
+
+The script first backs up the settings it changes to `~/.local/share/kde6-w10-yedek/`. It is safe to run again, and running it again is also how you update.
+
+| Option | Effect |
+|---|---|
+| `-y` | Do not ask questions |
+| `--no-klassy` | Do not install Klassy or touch its settings |
+| `--no-panel` | Do not change the panel layout |
+
+Restart the panel when it finishes:
+
+```bash
+systemctl --user restart plasma-plasmashell.service
+```
+
+## What's inside
+
+| Path | What it does |
+|---|---|
+| `renk-semasi/` | W10 Dark and W10 Light color schemes |
+| `plasma-stili/w10-dark/` | Plasma style: panel, task buttons and square popups |
+| `plasmoid/…baslat10` | Tiled start menu |
+| `plasmoid/…peek10` | Thin "show desktop" button that peeks at the desktop when you hover over it |
+| `plasmoid/…tepsi10` | Compact popup for hidden tray icons |
+
+## Klassy
+
+Window decorations and the application style come from [Klassy](https://github.com/paulmcauley/klassy), which is not included in this repository. If it is missing, the script downloads and builds it from the official repository on Fedora (needs `sudo`). On other distributions, install Klassy yourself first, then run the script.
+
+The preset used is **Defenestrated 10**. To pick it by hand: Klassy settings → Presets… → Defenestrated 10 → Load.
+
+The script builds Klassy's `plasma6.6` branch. For another branch: `KLASSY_DAL=master ./setup.sh`
+
+## Known issues
+
+- The interface text of `peek10` and `tepsi10` is currently Turkish only.
+- `tepsi10` relies on internals of the KDE system tray, so a major Plasma update may break it. If it cannot find the tray, KDE's own arrow stays visible.
+- A custom accent color in System Settings overrides the selection colors of the scheme. Keep the accent color set to "From current color scheme".
+
+## Credits and license
+
+- `baslat10`: a fork of [Zren/plasma-applet-tiledmenu](https://github.com/Zren/plasma-applet-tiledmenu), GPL-2.0+. Taken from the `huso` branch (`e27fbc3`) of [huseyincangunduz/plasma-applet-tiledmenu](https://github.com/huseyincangunduz/plasma-applet-tiledmenu) and now developed here.
+- `plasma-stili/w10-dark`: derived from Klassy Dark (Paul A McAuley) and KDE's default Plasma style, LGPL.
+- `peek10` and `tepsi10`: GPL-2.0+.
+- The color schemes are based on KDE's Breeze template, LGPL-2.0-or-later.
+
+Windows is a trademark of Microsoft. This project is not affiliated with Microsoft and contains no Microsoft logos, icons or fonts.

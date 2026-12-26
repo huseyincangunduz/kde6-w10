@@ -1,5 +1,7 @@
 # kde6-w10
 
+[English](README.en.md)
+
 KDE Plasma 6 için Windows 10 görünümü. Fedora 45 ve Plasma 6.8 üzerinde denendi.
 
 ## Kurulum

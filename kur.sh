@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # KDE Plasma 6 için Windows 10 görünümü kurulum betiği.
 # Kullanım: ./kur.sh [-y] [--klassysiz] [--panelsiz]
+# English: run ./setup.sh (same installer, English messages)
 set -euo pipefail
 
 KLASSY_REPO="https://github.com/paulmcauley/klassy"
@@ -14,36 +15,46 @@ VERI="${XDG_DATA_HOME:-$HOME/.local/share}"
 AYAR="${XDG_CONFIG_HOME:-$HOME/.config}"
 ONBELLEK="${XDG_CACHE_HOME:-$HOME/.cache}/kde6-w10"
 
+# Mesaj dili: setup.sh bunu "en" yapar
+DIL="${W10_DIL:-tr}"
+m() { if [ "$DIL" = en ]; then printf '%s' "$2"; else printf '%s' "$1"; fi; }
+
 HEP_EVET=0 KLASSY=1 PANEL=1
 for arg in "$@"; do
     case "$arg" in
-        -y|--evet) HEP_EVET=1 ;;
-        --klassysiz) KLASSY=0 ;;
-        --panelsiz) PANEL=0 ;;
+        -y|--evet|--yes) HEP_EVET=1 ;;
+        --klassysiz|--no-klassy) KLASSY=0 ;;
+        --panelsiz|--no-panel) PANEL=0 ;;
         -h|--help|--yardim)
-            echo "Kullanım: ./kur.sh [-y] [--klassysiz] [--panelsiz]"
-            echo "  -y            Soru sormadan devam et"
-            echo "  --klassysiz   Klassy'yi kurma, ayarlarına dokunma"
-            echo "  --panelsiz    Panelin düzenini değiştirme"
+            m "Kullanım: ./kur.sh [-y] [--klassysiz] [--panelsiz]
+  -y            Soru sormadan devam et
+  --klassysiz   Klassy'yi kurma, ayarlarına dokunma
+  --panelsiz    Panelin düzenini değiştirme
+" "Usage: ./setup.sh [-y] [--no-klassy] [--no-panel]
+  -y            Do not ask questions
+  --no-klassy   Do not install Klassy or touch its settings
+  --no-panel    Do not change the panel layout
+"
+            echo
             exit 0 ;;
-        *) echo "Bilinmeyen seçenek: $arg (yardım: --help)" >&2; exit 2 ;;
+        *) echo "$(m "Bilinmeyen seçenek: $arg (yardım: --help)" "Unknown option: $arg (see --help)")" >&2; exit 2 ;;
     esac
 done
 
 bilgi() { printf '\n\033[1;34m==>\033[0m %s\n' "$*"; }
 uyari() { printf '\033[1;33m!!\033[0m %s\n' "$*" >&2; }
-hata()  { printf '\033[1;31mHata:\033[0m %s\n' "$*" >&2; exit 1; }
+hata()  { printf '\033[1;31m%s\033[0m %s\n' "$(m Hata: Error:)" "$*" >&2; exit 1; }
 sor() {
     [ "$HEP_EVET" = 1 ] && return 0
     [ -t 0 ] || return 1
     local cevap
-    read -rp "$1 [E/h] " cevap
+    read -rp "$1 $(m "[E/h]" "[Y/n]") " cevap
     [[ -z "$cevap" || "$cevap" =~ ^[EeYy] ]]
 }
 
-[ "$(id -u)" != 0 ] || hata "Betiği root olarak çalıştırma. Gereken yerde sudo'yu kendisi sorar."
+[ "$(id -u)" != 0 ] || hata "$(m "Betiği root olarak çalıştırma. Gereken yerde sudo'yu kendisi sorar." "Do not run this as root. It asks for sudo when needed.")"
 for k in kpackagetool6 kwriteconfig6 plasma-apply-colorscheme plasma-apply-desktoptheme; do
-    command -v "$k" >/dev/null || hata "$k bulunamadı. Bu betik KDE Plasma 6 ister."
+    command -v "$k" >/dev/null || hata "$(m "$k bulunamadı. Bu betik KDE Plasma 6 ister." "$k not found. This script needs KDE Plasma 6.")"
 done
 QDBUS="$(command -v qdbus-qt6 || command -v qdbus6 || command -v qdbus || true)"
 
@@ -53,13 +64,13 @@ mkdir -p "$YEDEK"
 for d in kdeglobals kwinrc plasmarc plasma-org.kde.plasma.desktop-appletsrc klassy; do
     if [ -e "$AYAR/$d" ]; then cp -r "$AYAR/$d" "$YEDEK/"; fi
 done
-bilgi "Ayarların yedeği: $YEDEK"
+bilgi "$(m "Ayarların yedeği: $YEDEK" "Backup of your settings: $YEDEK")"
 
 # --- Klassy ------------------------------------------------------------------
 klassy_kur() {
     command -v dnf >/dev/null || {
-        uyari "Klassy'yi yalnızca Fedora'da (dnf) otomatik kurabiliyorum."
-        uyari "Kendi dağıtımın için: $KLASSY_REPO  Kurduktan sonra bu betiği yeniden çalıştır."
+        uyari "$(m "Klassy'yi yalnızca Fedora'da (dnf) otomatik kurabiliyorum." "Klassy can only be installed automatically on Fedora (dnf).")"
+        uyari "$(m "Kendi dağıtımın için: $KLASSY_REPO  Kurduktan sonra bu betiği yeniden çalıştır." "For your distribution see $KLASSY_REPO and run this script again afterwards.")"
         return 1
     }
     # Liste Klassy'nin README dosyasından
@@ -88,35 +99,35 @@ klassy_kur() {
 
 if [ "$KLASSY" = 1 ]; then
     if ! command -v klassy-settings >/dev/null; then
-        bilgi "Klassy kurulu değil"
-        if sor "Resmî deposundan indirip derleyeyim mi? (sudo ister)"; then
+        bilgi "$(m "Klassy kurulu değil" "Klassy is not installed")"
+        if sor "$(m "Resmî deposundan indirip derleyeyim mi? (sudo ister)" "Download and build it from the official repository? (needs sudo)")"; then
             dnf_evet=""; [ "$HEP_EVET" = 1 ] && dnf_evet="-y"
-            klassy_kur "$dnf_evet" || uyari "Klassy kurulamadı, onsuz devam ediyorum."
+            klassy_kur "$dnf_evet" || uyari "$(m "Klassy kurulamadı, onsuz devam ediyorum." "Klassy could not be installed, continuing without it.")"
             hash -r
         fi
     fi
     if command -v klassy-settings >/dev/null; then
-        bilgi "Klassy ön ayarı: $KLASSY_ONAYAR"
+        bilgi "$(m "Klassy ön ayarı: $KLASSY_ONAYAR" "Klassy preset: $KLASSY_ONAYAR")"
         if klassy-settings -w "$KLASSY_ONAYAR"; then
             kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key library org.kde.klassy
             kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key theme Klassy
             kwriteconfig6 --notify --file kdeglobals --group KDE --key widgetStyle Klassy
             if [ -n "$QDBUS" ]; then "$QDBUS" org.kde.KWin /KWin reconfigure >/dev/null 2>&1 || true; fi
         else
-            uyari "Ön ayar yüklenemedi. Klassy ayarlarında Presets > $KLASSY_ONAYAR ile elle seçebilirsin."
+            uyari "$(m "Ön ayar yüklenemedi. Klassy ayarlarında Presets > $KLASSY_ONAYAR ile elle seçebilirsin." "Could not load the preset. Pick it by hand in Klassy settings: Presets > $KLASSY_ONAYAR.")"
         fi
     else
-        uyari "Klassy yok: pencere çerçeveleri değişmeyecek."
+        uyari "$(m "Klassy yok: pencere çerçeveleri değişmeyecek." "No Klassy: window decorations will not change.")"
     fi
 fi
 
 # --- Dosyalar ----------------------------------------------------------------
-bilgi "Renk şemaları ve Plasma stili"
+bilgi "$(m "Renk şemaları ve Plasma stili" "Color schemes and Plasma style")"
 mkdir -p "$VERI/color-schemes" "$VERI/plasma/desktoptheme/$STIL"
 cp "$BURASI"/renk-semasi/*.colors "$VERI/color-schemes/"
 cp -r "$BURASI/plasma-stili/$STIL/." "$VERI/plasma/desktoptheme/$STIL/"
 
-bilgi "Plasmoid'ler"
+bilgi "$(m "Plasmoid'ler" "Widgets")"
 for p in "$BURASI"/plasmoid/*/; do
     id="$(basename "$p")"
     islem=-i; [ -d "$VERI/plasma/plasmoids/$id" ] && islem=-u
@@ -124,7 +135,7 @@ for p in "$BURASI"/plasmoid/*/; do
 done
 
 # --- Uygula ------------------------------------------------------------------
-bilgi "Görünüm uygulanıyor"
+bilgi "$(m "Görünüm uygulanıyor" "Applying the look")"
 # Özel vurgu rengi şemanın renklerini eziyor. Zaten seçili olan şema yeniden
 # uygulanmadığı için araya başka bir şema giriyor.
 kwriteconfig6 --file kdeglobals --group General --key AccentColor --delete
@@ -134,22 +145,22 @@ plasma-apply-desktoptheme "$STIL"
 
 if [ "$PANEL" = 1 ]; then
     if [ -z "$QDBUS" ]; then
-        uyari "qdbus bulunamadı, plasmoid'leri panele elle ekle."
-    elif sor "Panel Windows 10 gibi düzenlensin mi? (başlat menüsü, masaüstünü göster, gizli simgeler)"; then
+        uyari "$(m "qdbus bulunamadı, plasmoid'leri panele elle ekle." "qdbus not found, add the widgets to the panel by hand.")"
+    elif sor "$(m "Panel Windows 10 gibi düzenlensin mi? (başlat menüsü, masaüstünü göster, gizli simgeler)" "Arrange the panel like Windows 10? (start menu, show desktop, hidden icons)")"; then
         bilgi "Panel"
-        "$QDBUS" org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript '
+        "$QDBUS" org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript "var en = $([ "$DIL" = en ] && echo true || echo false);"'
 var on = "com.github.huseyincangunduz.";
 function degistir(p, eskiler, yeni) {
-    if (p.widgets(on + yeni).length) { print(yeni + ": zaten var\n"); return; }
+    if (p.widgets(on + yeni).length) { print(yeni + (en ? ": already there" : ": zaten var") + "\n"); return; }
     for (var i = 0; i < eskiler.length; i++) {
         var e = p.widgets(eskiler[i]);
         if (!e.length) continue;
         var sira = e[0].index;
         var w = p.addWidget(on + yeni);
-        if (!w || !w.id) { print(yeni + ": eklenemedi\n"); return; }
+        if (!w || !w.id) { print(yeni + (en ? ": could not be added" : ": eklenemedi") + "\n"); return; }
         e[0].remove();
         w.index = sira;
-        print(yeni + ": eklendi\n");
+        print(yeni + (en ? ": added" : ": eklendi") + "\n");
         return;
     }
 }
@@ -161,14 +172,14 @@ for (var i = 0; i < ps.length; i++) {
     var t = p.widgets("org.kde.plasma.systemtray");
     if (!t.length) continue;
     p.floating = false; // Windows 10 gibi kenara yapışık
-    if (p.widgets(on + "tepsi10").length) { print("tepsi10: zaten var\n"); continue; }
+    if (p.widgets(on + "tepsi10").length) { print("tepsi10" + (en ? ": already there" : ": zaten var") + "\n"); continue; }
     var w = p.addWidget(on + "tepsi10");
-    if (w && w.id) { w.index = t[0].index; print("tepsi10: eklendi\n"); } else print("tepsi10: eklenemedi\n");
-}' || uyari "Panele ulaşılamadı, plasmoid'leri elle ekle."
+    if (w && w.id) { w.index = t[0].index; print("tepsi10" + (en ? ": added" : ": eklendi") + "\n"); } else print("tepsi10" + (en ? ": could not be added" : ": eklenemedi") + "\n");
+}' || uyari "$(m "Panele ulaşılamadı, plasmoid'leri elle ekle." "Could not reach the panel, add the widgets by hand.")"
     fi
 fi
 
-bilgi "Bitti"
-echo "Plasmoid güncellemelerinin görünmesi için paneli yeniden başlat:"
+bilgi "$(m "Bitti" "Done")"
+echo "$(m "Plasmoid güncellemelerinin görünmesi için paneli yeniden başlat:" "Restart the panel to load widget updates:")"
 echo "  systemctl --user restart plasma-plasmashell.service"
-echo "Klassy ilk kez kurulduysa oturumu kapatıp aç."
+echo "$(m "Klassy ilk kez kurulduysa oturumu kapatıp aç." "If Klassy was just installed, log out and back in.")"
