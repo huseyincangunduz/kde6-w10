@@ -1,0 +1,27 @@
+# Derlemek için (plasmoid klasöründe) / To compile (in the widget folder):
+#   msgfmt -o contents/locale/tr/LC_MESSAGES/plasma_applet_com.github.huseyincangunduz.tepsi10.mo translate/tr.po
+msgid ""
+msgstr ""
+"Project-Id-Version: tepsi10\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Hide"
+msgstr "Gizle"
+
+msgid "Show hidden icons"
+msgstr "Gizli simgeleri göster"
+
+msgid "Customize tray icons…"
+msgstr "Tepsi simgelerini özelleştir…"
+
+msgid "No hidden icons"
+msgstr "Gizli simge yok"
+
+msgid "System tray not found"
+msgstr "Tepsi bulunamadı"
+
+msgid "Customize…"
+msgstr "Özelleştir…"

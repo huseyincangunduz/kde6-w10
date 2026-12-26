@@ -16,7 +16,7 @@ PlasmoidItem {
     Plasmoid.constraintHints: Plasmoid.CanFillArea
     Plasmoid.onActivated: KWindowSystem.showingDesktop = !KWindowSystem.showingDesktop
 
-    toolTipMainText: "Masaüstünü göster"
+    toolTipMainText: i18n("Show desktop")
     toolTipSubText: ""
 
     fullRepresentation: PeekButton {

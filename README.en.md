@@ -44,7 +44,6 @@ The script builds Klassy's `plasma6.6` branch. For another branch: `KLASSY_DAL=m
 
 ## Known issues
 
-- The interface text of `peek10` and `tepsi10` is currently Turkish only.
 - `tepsi10` relies on internals of the KDE system tray, so a major Plasma update may break it. If it cannot find the tray, KDE's own arrow stays visible.
 - A custom accent color in System Settings overrides the selection colors of the scheme. Keep the accent color set to "From current color scheme".
 

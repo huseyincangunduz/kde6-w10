@@ -104,12 +104,12 @@ PlasmoidItem {
     }
 
     preferredRepresentation: compactRepresentation
-    toolTipMainText: expanded ? "Gizle" : "Gizli simgeleri göster"
+    toolTipMainText: expanded ? i18n("Hide") : i18n("Show hidden icons")
     toolTipSubText: ""
 
     Plasmoid.contextualActions: [
         PlasmaCore.Action {
-            text: "Tepsi simgelerini özelleştir…"
+            text: i18n("Customize tray icons…")
             icon.name: "configure"
             enabled: root.tray !== null
             onTriggered: root.configureTray()
@@ -194,7 +194,7 @@ PlasmoidItem {
                 visible: grid.count === 0
                 horizontalAlignment: Text.AlignHCenter
                 verticalAlignment: Text.AlignVCenter
-                text: root.tray ? "Gizli simge yok" : "Tepsi bulunamadı"
+                text: root.tray ? i18n("No hidden icons") : i18n("System tray not found")
                 opacity: 0.7
             }
 
@@ -223,7 +223,7 @@ PlasmoidItem {
                 PlasmaComponents.Label {
                     id: label
                     anchors.centerIn: parent
-                    text: "Özelleştir…"
+                    text: i18n("Customize…")
                     color: Kirigami.Theme.linkColor
                     font.underline: customize.containsMouse || customize.activeFocus
                 }
