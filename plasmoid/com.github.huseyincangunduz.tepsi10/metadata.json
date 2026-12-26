@@ -6,10 +6,10 @@
         "Description[tr]": "Sistem tepsisinin gizli simgeleri için Windows 10'daki gibi küçük pencere",
         "Icon": "arrow-up-symbolic",
         "Id": "com.github.huseyincangunduz.tepsi10",
-        "License": "GPL-2.0+",
+        "License": "GPL-3.0+",
         "Name": "W10 Hidden Icons",
         "Name[tr]": "W10 Gizli Simgeler",
-        "Version": "1.2"
+        "Version": "1.2.1"
     },
     "X-Plasma-API-Minimum-Version": "6.0"
 }

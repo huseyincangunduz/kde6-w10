@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Hüseyin Can Gündüz
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
 # KDE Plasma 6 için Windows 10 görünümü kurulum betiği.
 # Kullanım: ./kur.sh [-y] [--klassysiz] [--panelsiz]
 # English: run ./setup.sh (same installer, English messages)

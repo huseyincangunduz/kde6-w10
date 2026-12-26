@@ -49,9 +49,10 @@ Betik Klassy'nin `plasma6.6` dalını kullanır. Başka bir dal için: `KLASSY_D
 
 ## Kaynaklar ve lisans
 
+Bu proje [GPL-3.0-or-later](LICENSE) ile lisanslıdır. Başka projelerden türeyen parçalar kendi lisanslarını korur:
+
 - `baslat10`: [Zren/plasma-applet-tiledmenu](https://github.com/Zren/plasma-applet-tiledmenu) çatalı, GPL-2.0+. [huseyincangunduz/plasma-applet-tiledmenu](https://github.com/huseyincangunduz/plasma-applet-tiledmenu) deposunun `huso` dalından (`e27fbc3`) alındı, artık burada geliştiriliyor.
-- `plasma-stili/w10-dark`: Klassy Dark (Paul A McAuley) ve KDE'nin varsayılan Plasma stilinden türetildi, LGPL.
-- `peek10` ve `tepsi10`: GPL-2.0+.
+- `plasma-stili/w10-dark`: Klassy Dark (Paul A McAuley) ve KDE'nin varsayılan Plasma stilinden türetildi, [LGPL](LICENSES/LGPL-2.1.txt).
 - Renk şemaları KDE Breeze şablonuna dayanır, LGPL-2.0-or-later.
 
 Windows, Microsoft'un ticari markasıdır. Bu proje Microsoft ile bağlantılı değildir, logo, simge ya da font içermez.

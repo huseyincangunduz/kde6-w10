@@ -6,10 +6,10 @@
         "Description[tr]": "Windows 10'daki gibi ince masaüstünü göster düğmesi",
         "Icon": "user-desktop",
         "Id": "com.github.huseyincangunduz.peek10",
-        "License": "GPL-2.0+",
+        "License": "GPL-3.0+",
         "Name": "W10 Peek",
         "Name[tr]": "W10 Masaüstünü Göster",
-        "Version": "1.2"
+        "Version": "1.2.1"
     },
     "X-Plasma-API-Minimum-Version": "6.0",
     "X-Plasma-Provides": [

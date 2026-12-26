@@ -49,9 +49,10 @@ The script builds Klassy's `plasma6.6` branch. For another branch: `KLASSY_DAL=m
 
 ## Credits and license
 
+This project is licensed under [GPL-3.0-or-later](LICENSE). Parts derived from other projects keep their own licenses:
+
 - `baslat10`: a fork of [Zren/plasma-applet-tiledmenu](https://github.com/Zren/plasma-applet-tiledmenu), GPL-2.0+. Taken from the `huso` branch (`e27fbc3`) of [huseyincangunduz/plasma-applet-tiledmenu](https://github.com/huseyincangunduz/plasma-applet-tiledmenu) and now developed here.
-- `plasma-stili/w10-dark`: derived from Klassy Dark (Paul A McAuley) and KDE's default Plasma style, LGPL.
-- `peek10` and `tepsi10`: GPL-2.0+.
+- `plasma-stili/w10-dark`: derived from Klassy Dark (Paul A McAuley) and KDE's default Plasma style, [LGPL](LICENSES/LGPL-2.1.txt).
 - The color schemes are based on KDE's Breeze template, LGPL-2.0-or-later.
 
 Windows is a trademark of Microsoft. This project is not affiliated with Microsoft and contains no Microsoft logos, icons or fonts.
