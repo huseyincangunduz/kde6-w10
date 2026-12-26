@@ -509,6 +509,8 @@ DropArea {
 	QQC2.ScrollView {
 		id: scrollView
 		anchors.fill: parent
+		rightPadding: 0
+		QQC2.ScrollBar.vertical: SlimScrollBar { scrollView: scrollView }
 		// contentWidth: scrollItem.width
 		contentHeight: scrollItem.height
 		// QQC2 ScrollView API changed across Qt versions.

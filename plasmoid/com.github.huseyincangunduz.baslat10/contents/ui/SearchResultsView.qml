@@ -112,6 +112,8 @@ GridLayout {
 
 		QQC2.ScrollView {
 			id: searchResultsListScrollView
+			rightPadding: 0
+			QQC2.ScrollBar.vertical: SlimScrollBar { scrollView: searchResultsListScrollView }
 			visible: false
 
 			SearchResultsList {
@@ -121,6 +123,8 @@ GridLayout {
 
 		QQC2.ScrollView {
 			id: searchFiltersViewScrollView
+			rightPadding: 0
+			QQC2.ScrollBar.vertical: SlimScrollBar { scrollView: searchFiltersViewScrollView }
 			visible: false
 
 			SearchFiltersView {

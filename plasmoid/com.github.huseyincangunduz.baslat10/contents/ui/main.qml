@@ -147,6 +147,7 @@ PlasmoidItem {
 		onWidthChanged: {
 			// console.log('popup.size', width, height, 'width')
 			// resizeToFit.run()
+			snapWidth.restart()
 		}
 		onHeightChanged: {
 			// console.log('popup.size', width, height, 'height')
@@ -159,6 +160,30 @@ PlasmoidItem {
 		// https://invent.kde.org/frameworks/plasma-framework/-/merge_requests/500/diffs
 		readonly property var appletInterface: Plasmoid.self
 
+		// Resize the menu in steps of a medium tile, so there is no half column on the right.
+		// Wayland has no resize steps, so this happens when the mouse stops.
+		Timer {
+			id: snapWidth
+			interval: 250
+			onTriggered: {
+				// Only the popup of a panel may be resized, not the desktop.
+				var inPanel = Plasmoid.formFactor == PlasmaCore.Types.Horizontal || Plasmoid.formFactor == PlasmaCore.Types.Vertical
+				var popupWindow = popup.Window.window
+				if (!inPanel || !popupWindow || !popupWindow.visible || plasmoid.configuration.fullscreen) {
+					return
+				}
+				var step = config.cellBoxSize * 2
+				var gridWidth = popup.width - config.leftSectionWidth
+				var steps = Math.max(1, Math.round(gridWidth / step))
+				var windowWidth = popupWindow.width + steps * step - gridWidth
+				if (windowWidth > popup.Screen.desktopAvailableWidth && steps > 1) {
+					windowWidth -= step
+				}
+				if (windowWidth != popupWindow.width) {
+					popupWindow.width = windowWidth
+				}
+			}
+		}
 		Timer {
 			id: resizeHeight
 			interval: 200

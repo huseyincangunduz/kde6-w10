@@ -5,6 +5,9 @@ QQC2.ScrollView {
 	id: appsView
 	property alias listView: appsListView
 
+	rightPadding: 0
+	QQC2.ScrollBar.vertical: SlimScrollBar { scrollView: appsView }
+
 	// The horizontal ScrollBar always appears in QQC2 for some reason.
 	// The PC3 is drawn as if it thinks the scrollWidth is 0, which is
 	// possible since it inits at width=350px, then changes to 0px until
