@@ -185,29 +185,52 @@ DropArea {
 		tileGrid.tileModelChanged()
 	}
 
-	// A tile keeps its top left corner when resized, so the new size
-	// must stay inside the grid and must not cover another tile.
-	function canResizeTile(tile, w, h) {
-		if (w <= tile.w && h <= tile.h) {
-			return true
-		}
-		if (tile.x + w > columns) {
-			return false
-		}
-		return getTilesInArea({
-			x1: tile.x,
-			y1: tile.y,
-			x2: tile.x + w - 1,
-			y2: tile.y + h - 1,
-		}).every(function(other) { return other === tile })
-	}
-
+	// Resize a tile like Windows 10 does: it moves left if it would not fit
+	// on the right, and the tiles it would cover are pushed down.
 	function resizeTile(tile, w, h) {
-		if (tile.w == w && tile.h == h) {
+		if (w > columns || (tile.w == w && tile.h == h)) {
 			return
 		}
+
+		// Remember where everything was, to keep the tiles in the same vertical order.
+		var entries = tileModel.map(function(t) {
+			return {
+				tile: t,
+				y: t.y,
+				bottom: t.y + t.h,
+				contents: t.tileType == "group" ? getTilesInArea(getGroupAreaRect(t)) : [],
+			}
+		})
+
+		function sharesColumn(a, b) {
+			return a.x < b.x + b.w && b.x < a.x + a.w
+		}
+
+		function pushDown(entry, newY) {
+			var pushed = entry.tile
+			if (pushed === tile || newY <= pushed.y) {
+				return
+			}
+			pushed.y = newY
+			entries.forEach(function(other) {
+				if (entry.contents.indexOf(other.tile) >= 0) {
+					// The contents of a group move together with its label.
+					pushDown(other, other.y + newY - entry.y)
+				}
+				if (other.y >= entry.bottom && sharesColumn(other.tile, pushed)) {
+					pushDown(other, newY + pushed.h)
+				}
+			})
+		}
+
+		tile.x = Math.max(0, Math.min(tile.x, columns - w))
 		tile.w = w
 		tile.h = h
+		entries.forEach(function(entry) {
+			if (entry.bottom > tile.y && entry.y < tile.y + h && sharesColumn(entry.tile, tile)) {
+				pushDown(entry, tile.y + h)
+			}
+		})
 		tileGrid.tileModelChanged()
 	}
 

@@ -103,7 +103,7 @@ Item {
 					sizeItem.text = size.text
 					sizeItem.checkable = true
 					sizeItem.checked = tile.w == size.w && tile.h == size.h
-					sizeItem.enabled = tileGrid.canResizeTile(tile, size.w, size.h)
+					sizeItem.enabled = size.w <= tileGrid.columns
 					sizeItem.clicked.connect(function() {
 						// Resizing recreates every TileItem, so let this menu finish first.
 						Qt.callLater(tileGrid.resizeTile, tile, size.w, size.h)
