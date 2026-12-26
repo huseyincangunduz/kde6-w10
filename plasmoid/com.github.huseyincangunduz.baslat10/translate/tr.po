@@ -561,3 +561,15 @@ msgstr "Çalan uygulama"
 #: ../contents/ui/AppContextMenu.qml
 msgid "Nothing"
 msgstr "Hiçbir şey"
+
+#: ../contents/ui/AppContextMenu.qml
+msgid "Show in Calendar"
+msgstr "Takvimde göster"
+
+#: ../contents/ui/AppContextMenu.qml
+msgid "Holidays"
+msgstr "Tatiller"
+
+#: ../contents/ui/AppContextMenu.qml
+msgid "KOrganizer Events"
+msgstr "KOrganizer etkinlikleri"

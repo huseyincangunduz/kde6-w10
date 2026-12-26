@@ -550,3 +550,15 @@ msgstr ""
 #: ../contents/ui/AppContextMenu.qml
 msgid "Nothing"
 msgstr ""
+
+#: ../contents/ui/AppContextMenu.qml
+msgid "Show in Calendar"
+msgstr ""
+
+#: ../contents/ui/AppContextMenu.qml
+msgid "Holidays"
+msgstr ""
+
+#: ../contents/ui/AppContextMenu.qml
+msgid "KOrganizer Events"
+msgstr ""

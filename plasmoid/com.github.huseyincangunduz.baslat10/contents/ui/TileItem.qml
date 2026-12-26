@@ -169,6 +169,9 @@ Item {
 
 			if (appObj.isLive) {
 				if (!plasmoid.configuration.tilesLocked) {
+					if (modelData.tileType == "calendar") {
+						menu.addCalendarEventsMenu(tileGrid.tileModel[index])
+					}
 					menu.addOpenOnClickMenu(tileGrid.tileModel[index])
 				}
 			} else {

@@ -112,6 +112,30 @@ Item {
 				})
 			}
 
+			// Choose what a calendar tile shows besides the date.
+			function addCalendarEventsMenu(tile) {
+				var showItem = menu.newMenuItem()
+				showItem.text = i18n("Show in Calendar")
+				showItem.icon = "view-calendar"
+				menu.addMenuItem(showItem)
+
+				var subMenu = subMenuComponent.createObject(menu, { visualParent: showItem.action })
+				var options = [
+					{ key: "showHolidays", text: i18n("Holidays"), shown: tile.showHolidays !== false },
+					{ key: "showEvents", text: i18n("KOrganizer Events"), shown: !!tile.showEvents },
+				]
+				options.forEach(function(option) {
+					var optionItem = Qt.createQmlObject("import org.kde.plasma.extras as PlasmaExtras; PlasmaExtras.MenuItem {}", subMenu)
+					optionItem.text = option.text
+					optionItem.checkable = true
+					optionItem.checked = option.shown
+					optionItem.clicked.connect(function() {
+						Qt.callLater(tileGrid.setTileOption, tile, option.key, !option.shown)
+					})
+					subMenu.addMenuItem(optionItem)
+				})
+			}
+
 			// Choose which app a live tile opens.
 			function addOpenOnClickMenu(tile) {
 				var openItem = menu.newMenuItem()
@@ -136,7 +160,7 @@ Item {
 					choiceItem.checkable = true
 					choiceItem.checked = (tile.url || "") == choice.url
 					choiceItem.clicked.connect(function() {
-						Qt.callLater(tileGrid.setTileUrl, tile, choice.url)
+						Qt.callLater(tileGrid.setTileOption, tile, "url", choice.url)
 					})
 					subMenu.addMenuItem(choiceItem)
 				})

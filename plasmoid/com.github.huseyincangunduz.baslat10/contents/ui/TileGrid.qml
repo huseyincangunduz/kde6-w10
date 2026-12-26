@@ -835,8 +835,8 @@ DropArea {
 		})
 	}
 
-	function setTileUrl(tile, url) {
-		tile.url = url
+	function setTileOption(tile, key, value) {
+		tile[key] = value
 		tileGrid.tileModelChanged()
 	}
 

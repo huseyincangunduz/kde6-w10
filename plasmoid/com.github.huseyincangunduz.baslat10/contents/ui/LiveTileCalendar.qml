@@ -13,11 +13,37 @@ Item {
 
 	property date today: new Date()
 	readonly property var dateLocale: Qt.locale()
+
+	// Events are loaded separately, so the date still works without the plugins.
+	readonly property var eventPlugins: {
+		var plugins = []
+		if (modelData.showHolidays !== false) {
+			plugins.push("holidaysevents")
+		}
+		if (modelData.showEvents) { // KOrganizer
+			plugins.push("pimevents")
+		}
+		return plugins
+	}
+	readonly property var eventsByDay: eventsLoader.item ? eventsLoader.item.eventsByDay : ({})
+	readonly property var upcoming: eventsLoader.item ? eventsLoader.item.upcoming : []
+	readonly property string todayEvent: (eventsByDay[today.getDate()] || []).join(", ")
+
 	readonly property string toolTipText: today.toLocaleDateString(dateLocale, Locale.LongFormat)
 
 	function activate() {
 		if (modelData.url) {
 			appsModel.tileGridModel.runApp(modelData.url)
+		}
+	}
+
+	Loader {
+		id: eventsLoader
+		active: !calendarTile.small && !calendarTile.flat && calendarTile.eventPlugins.length > 0
+		source: "CalendarEvents.qml"
+		onLoaded: {
+			item.plugins = calendarTile.eventPlugins
+			item.today = Qt.binding(function() { return calendarTile.today })
 		}
 	}
 
@@ -77,6 +103,14 @@ Item {
 					text: calendarTile.dateLocale.standaloneMonthName(calendarTile.today.getMonth(), Locale.LongFormat)
 						+ (calendarTile.large ? " " + calendarTile.today.getFullYear() : "")
 				}
+				LiveTileLabel { // The large tile has a list instead.
+					visible: !calendarTile.small && !calendarTile.flat && !calendarTile.large && text
+					width: parent.width
+					horizontalAlignment: Text.AlignHCenter
+					font.pixelSize: calendarTile.unit * 0.18
+					opacity: 0.8
+					text: calendarTile.todayEvent
+				}
 			}
 		}
 
@@ -114,6 +148,15 @@ Item {
 						color: Kirigami.Theme.textColor // Visible on any tile color.
 						opacity: 0.25
 					}
+					Rectangle { // This day has a holiday or an event.
+						visible: !dayCell.isHeader && dayCell.day in calendarTile.eventsByDay
+						anchors.horizontalCenter: parent.horizontalCenter
+						anchors.bottom: parent.bottom
+						width: parent.width * 0.5
+						height: Math.max(2, Math.round(calendarTile.unit * 0.03))
+						color: Kirigami.Theme.textColor
+						opacity: 0.8
+					}
 					LiveTileLabel {
 						anchors.fill: parent
 						horizontalAlignment: Text.AlignHCenter
@@ -125,6 +168,22 @@ Item {
 							? calendarTile.dateLocale.standaloneDayName((monthGrid.firstDayOfWeek + dayCell.index) % 7, Locale.NarrowFormat)
 							: dayCell.day > 0 ? dayCell.day : ""
 					}
+				}
+			}
+		}
+
+		Column {
+			visible: calendarTile.large && calendarTile.upcoming.length > 0
+			Layout.fillWidth: true
+
+			Repeater {
+				model: calendarTile.large ? calendarTile.upcoming.slice(0, 2) : []
+
+				LiveTileLabel {
+					required property var modelData
+					width: parent.width
+					font.pixelSize: calendarTile.unit * 0.2
+					text: modelData.date.toLocaleDateString(calendarTile.dateLocale, "d MMM") + "  " + modelData.title
 				}
 			}
 		}
