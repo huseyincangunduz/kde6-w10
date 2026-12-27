@@ -145,7 +145,7 @@ Item {
 					Rectangle {
 						anchors.fill: parent
 						visible: dayCell.isToday
-						color: Kirigami.Theme.textColor // Visible on any tile color.
+						color: tileItemView.textColor // Visible on any tile color.
 						opacity: 0.25
 					}
 					Rectangle { // This day has a holiday or an event.
@@ -154,7 +154,7 @@ Item {
 						anchors.bottom: parent.bottom
 						width: parent.width * 0.5
 						height: Math.max(2, Math.round(calendarTile.unit * 0.03))
-						color: Kirigami.Theme.textColor
+						color: tileItemView.textColor
 						opacity: 0.8
 					}
 					LiveTileLabel {

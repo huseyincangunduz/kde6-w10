@@ -577,3 +577,7 @@ msgstr "KOrganizer etkinlikleri"
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "On Hover"
 msgstr "Üstüne gelince"
+
+#: ../contents/ui/TileEditorColorGroup.qml ../contents/ui/config/ConfigGeneral.qml
+msgid "Accent Color"
+msgstr "Vurgu Rengi"

@@ -15,7 +15,7 @@ Item {
 	readonly property bool playing: !!player && player.playbackStatus === Mpris.PlaybackStatus.Playing
 	readonly property bool hasCover: hasTrack && cover.status === Image.Ready
 	readonly property bool textOverCover: hasCover && !wide
-	readonly property color foreground: textOverCover ? "white" : Kirigami.Theme.textColor
+	readonly property color foreground: textOverCover ? "white" : tileItemView.textColor
 
 	readonly property string title: hasTrack ? player.track : i18n("Nothing is playing")
 	readonly property string artist: hasTrack ? player.artist : ""
@@ -61,6 +61,7 @@ Item {
 		readonly property bool centered: mediaTile.small || !mediaTile.hasTrack
 		visible: !mediaTile.hasCover && (centered || mediaTile.wide)
 		source: mediaTile.hasTrack && mediaTile.player.iconName || "emblem-music-symbolic"
+		color: mediaTile.foreground
 		width: mediaTile.unit * (mediaTile.small ? 0.5 : 0.9)
 		height: width
 		anchors.verticalCenter: parent.verticalCenter

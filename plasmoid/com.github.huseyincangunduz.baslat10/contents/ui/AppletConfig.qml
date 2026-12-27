@@ -86,6 +86,7 @@ Item {
 	}
 
 	//--- Colors
+	SystemPalette { id: systemPalette }
 	readonly property color themeButtonBgColor: {
 		// PlasmaCore.Theme can be undefined on some runtime combinations.
 		if (PlasmaCore.Theme && PlasmaCore.Theme.themeName == "oxygen") {
@@ -94,7 +95,7 @@ Item {
 			return Kirigami.Theme.backgroundColor
 		}
 	}
-	readonly property color defaultTileColor: plasmoid.configuration.defaultTileColor || themeButtonBgColor
+	readonly property color defaultTileColor: plasmoid.configuration.defaultTileColor == 'accent' ? systemPalette.highlight : plasmoid.configuration.defaultTileColor || themeButtonBgColor
 	readonly property bool defaultTileGradient: plasmoid.configuration.defaultTileGradient
 	readonly property color sidebarBackgroundColor: plasmoid.configuration.sidebarBackgroundColor || Kirigami.Theme.backgroundColor
 	readonly property color menuItemTextColor2: setAlpha(Kirigami.Theme.textColor, 0.6)

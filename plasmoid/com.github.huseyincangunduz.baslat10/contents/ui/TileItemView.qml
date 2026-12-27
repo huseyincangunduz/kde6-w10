@@ -25,6 +25,7 @@ Rectangle {
 	readonly property int labelAlignment: appObj.isGroup ? config.groupLabelAlignment : config.tileLabelAlignment
 
 	property bool hovered: false
+	readonly property color textColor: appObj.accentBackground ? tileGrid.accentTextColor : Kirigami.Theme.textColor
 
 	states: [
 		State {
@@ -83,6 +84,7 @@ Rectangle {
 		id: label
 		visible: appObj.showLabel && !appObj.isLive
 		text: appObj.labelText
+		color: tileItemView.textColor
 		anchors.top: parent.top
 		anchors.bottom: parent.bottom
 		anchors.leftMargin: tilePadding

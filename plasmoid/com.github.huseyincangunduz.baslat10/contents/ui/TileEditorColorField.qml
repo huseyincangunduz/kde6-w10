@@ -18,8 +18,9 @@ PlasmaComponents3.TextField {
 	onTextChanged: {
 		// Make sure the text is:
 		//   Empty (use default)
+		//   or "accent" (follow the system's accent color)
 		//   or #123 or #112233 or #11223344 before applying the color.
-		if (text.length === 0
+		if (text.length === 0 || text === 'accent'
 			|| (text.indexOf('#') === 0 && (text.length == 4 || text.length == 7 || text.length == 9))
 		) {
 			colorField.value = text
@@ -40,7 +41,11 @@ PlasmaComponents3.TextField {
 	}
 
 	readonly property color defaultColorValue: defaultColor
+	SystemPalette { id: systemPalette }
 	readonly property color valueColor: {
+		if (value == 'accent') {
+			return systemPalette.highlight
+		}
 		if (value == '' && defaultColor) {
 			return defaultColor
 		} else {
@@ -86,7 +91,10 @@ PlasmaComponents3.TextField {
 		hoverEnabled: true
 		cursorShape: Qt.PointingHandCursor
 
-		onClicked: dialogLoader.active = true
+		onClicked: {
+			dialogLoader.initText = colorField.text
+			dialogLoader.active = true
+		}
 
 		// Color Preview Circle
 		Rectangle {
@@ -122,6 +130,7 @@ PlasmaComponents3.TextField {
 
 	Loader {
 		id: dialogLoader
+		property string initText: ''
 		active: false
 		sourceComponent: QtDialogs.ColorDialog {
 			id: dialog
@@ -141,13 +150,13 @@ PlasmaComponents3.TextField {
 			onRejected: {
 				// This event is also triggered when the user clicks outside the popup modal.
 				// TODO Find a way to only trigger when Cancel is clicked.
-				colorField.text = initColor
+				colorField.text = initText
 				dialogLoader.active = false
 			}
 
-			property color initColor
+			property string initText
 			Component.onCompleted: {
-				initColor = colorField.valueColor
+				initText = dialogLoader.initText
 			}
 		}
 	}

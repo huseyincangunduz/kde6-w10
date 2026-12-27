@@ -566,3 +566,7 @@ msgstr ""
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "On Hover"
 msgstr ""
+
+#: ../contents/ui/TileEditorColorGroup.qml ../contents/ui/config/ConfigGeneral.qml
+msgid "Accent Color"
+msgstr ""

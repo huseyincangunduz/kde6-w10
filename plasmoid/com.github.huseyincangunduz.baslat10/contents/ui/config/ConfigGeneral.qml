@@ -179,7 +179,12 @@ LibConfig.FormKCM {
 				id: defaultTileColorRadioButton
 				text: i18n("Custom Color")
 				QQC2.ButtonGroup.group: tilesThemeGroup.group
-				checked: true
+				checked: defaultTileColorColor.value != "accent"
+				onClicked: {
+					if (defaultTileColorColor.value == "accent") {
+						defaultTileColorColor.text = ""
+					}
+				}
 			}
 			LibConfig.ColorField {
 				id: defaultTileColorColor
@@ -189,6 +194,12 @@ LibConfig.FormKCM {
 				text: i18n("Gradient")
 				configKey: 'defaultTileGradient'
 			}
+		}
+		QQC2.RadioButton {
+			text: i18n("Accent Color")
+			QQC2.ButtonGroup.group: tilesThemeGroup.group
+			checked: defaultTileColorColor.value == "accent"
+			onClicked: defaultTileColorColor.text = "accent"
 		}
 		QQC2.RadioButton {
 			text: i18n("Transparent")

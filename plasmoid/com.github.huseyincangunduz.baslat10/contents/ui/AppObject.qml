@@ -24,7 +24,9 @@ QtObject {
 	readonly property bool iconFill: tile && typeof tile.iconFill !== "undefined" ? tile.iconFill : false
 	readonly property bool showIcon: tile && typeof tile.showIcon !== "undefined" ? tile.showIcon : defaultShowIcon
 	readonly property bool showLabel: tile && typeof tile.showLabel !== "undefined" ? tile.showLabel : true
-	readonly property color backgroundColor: tile && typeof tile.backgroundColor !== "undefined" ? tile.backgroundColor : defaultBackgroundColor
+	readonly property color backgroundColor: hasOwnColor ? tileGrid.tileColor(tile.backgroundColor) : defaultBackgroundColor
+	readonly property bool hasOwnColor: !!tile && typeof tile.backgroundColor !== "undefined"
+	readonly property bool accentBackground: hasOwnColor ? tile.backgroundColor == "accent" : !isGroup && plasmoid.configuration.defaultTileColor == "accent"
 	readonly property string backgroundImage: tile && typeof tile.backgroundImage !== "undefined" ? tile.backgroundImage : ""
 	readonly property bool backgroundGradient: tile && typeof tile.gradient !== "undefined" ? tile.gradient : config.defaultTileGradient
 

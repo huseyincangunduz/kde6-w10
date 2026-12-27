@@ -14,7 +14,15 @@ DropArea {
 	property int hoverOutlineSize: 2
 
 	// The popup's color, not config's: that one is sometimes black.
-	readonly property color defaultTileColor: plasmoid.configuration.defaultTileColor || Kirigami.Theme.backgroundColor
+	readonly property color defaultTileColor: tileColor(plasmoid.configuration.defaultTileColor || Kirigami.Theme.backgroundColor)
+
+	// A tile color can be "accent" instead of a fixed color.
+	// Not Kirigami.Theme: a Plasma style with its own colors ignores the system's accent color.
+	readonly property color accentTextColor: systemPalette.highlightedText
+	function tileColor(value) {
+		return value == "accent" ? systemPalette.highlight : value
+	}
+	SystemPalette { id: systemPalette }
 
 	property int minColumns: Math.floor(width / cellBoxSize)
 	property int minRows: Math.floor(height / cellBoxSize)
