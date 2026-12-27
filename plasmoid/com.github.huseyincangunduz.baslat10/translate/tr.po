@@ -573,3 +573,7 @@ msgstr "Tatiller"
 #: ../contents/ui/AppContextMenu.qml
 msgid "KOrganizer Events"
 msgstr "KOrganizer etkinlikleri"
+
+#: ../contents/ui/config/ConfigGeneral.qml
+msgid "On Hover"
+msgstr "Üstüne gelince"

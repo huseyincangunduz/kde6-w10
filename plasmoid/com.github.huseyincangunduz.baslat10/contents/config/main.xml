@@ -109,8 +109,8 @@
 			<default>left</default>
 		</entry>
 		<entry name="appDescription" type="string">
-			<!-- enum: hidden, after, below -->
-			<default>after</default>
+			<!-- enum: hidden, tooltip, after, below -->
+			<default>tooltip</default>
 		</entry>
 		<entry name="menuItemHeight" type="int">
 			<default>36</default>

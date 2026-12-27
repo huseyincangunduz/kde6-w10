@@ -14,6 +14,7 @@ AppToolButton {
 	property var parentModel: typeof modelList !== "undefined" && modelList[index] ? modelList[index].parentModel : undefined
 	property string modelDescription: model.name == model.description ? '' : model.description // Ignore the Comment if it's the same as the Name.
 	property string description: model.url ? modelDescription : '' // 
+	property string toolTipText: ''
 	property bool isDesktopFile: !!(model.url && endsWith(model.url, '.desktop'))
 	property bool showItemUrl: listView.showItemUrl && (!isDesktopFile || listView.showDesktopFileUrl)
 	property string secondRowText: showItemUrl && model.url ? model.url : modelDescription
@@ -172,6 +173,14 @@ AppToolButton {
 			}
 		}
 
+	}
+
+	PlasmaComponents3.ToolTip {
+		visible: itemDelegate.containsMouse && !itemDelegate.pressed && !contextMenu.opened && text
+		text: itemDelegate.toolTipText
+		delay: Kirigami.Units.toolTipDelay
+		x: itemDelegate.iconSize
+		y: itemDelegate.height
 	}
 
 	acceptedButtons: Qt.LeftButton | Qt.RightButton

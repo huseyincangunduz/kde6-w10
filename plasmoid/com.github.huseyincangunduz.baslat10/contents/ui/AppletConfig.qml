@@ -127,8 +127,9 @@ Item {
 		}
 	}
 	
-	// App Description Enum (hidden, after, below)
-	readonly property bool appDescriptionVisible: plasmoid.configuration.appDescription !== 'hidden'
+	// App Description Enum (hidden, tooltip, after, below)
+	readonly property bool appDescriptionInToolTip: plasmoid.configuration.appDescription == 'tooltip'
+	readonly property bool appDescriptionVisible: plasmoid.configuration.appDescription !== 'hidden' && !appDescriptionInToolTip
 	readonly property bool appDescriptionBelow: plasmoid.configuration.appDescription == 'below'
 
 	//--- Settings

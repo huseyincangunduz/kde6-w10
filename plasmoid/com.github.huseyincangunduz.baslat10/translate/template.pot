@@ -562,3 +562,7 @@ msgstr ""
 #: ../contents/ui/AppContextMenu.qml
 msgid "KOrganizer Events"
 msgstr ""
+
+#: ../contents/ui/config/ConfigGeneral.qml
+msgid "On Hover"
+msgstr ""

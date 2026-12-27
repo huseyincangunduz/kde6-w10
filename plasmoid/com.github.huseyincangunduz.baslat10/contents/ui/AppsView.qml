@@ -29,6 +29,7 @@ QQC2.ScrollView {
 		delegate: MenuListItem {
 			secondRowVisible: config.appDescriptionBelow
 			description: config.appDescriptionVisible ? modelDescription : ''
+			toolTipText: config.appDescriptionInToolTip ? modelDescription : ''
 		}
 
 		iconSize: config.menuItemHeight

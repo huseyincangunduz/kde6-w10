@@ -449,6 +449,7 @@ LibConfig.FormKCM {
 		Kirigami.FormData.label: i18n("App Description")
 		model: [
 			{ value: "hidden", text: i18n("Hidden") },
+			{ value: "tooltip", text: i18n("On Hover") },
 			{ value: "after", text: i18n("After") },
 			{ value: "below", text: i18n("Below") },
 		]
