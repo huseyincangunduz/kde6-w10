@@ -40,7 +40,7 @@
 		"Name[sl]": "Meni s ploščicami",
 		"Name[tr]": "W10 Döşeli Menü",
 		"Name[zh_TW]": "方塊磚選單",
-		"Version": "58",
+		"Version": "59",
 		"Website": "https://github.com/huseyincangunduz/kde6-w10"
 	},
 	"X-Plasma-API-Minimum-Version": "6.0",

@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Window
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.core as PlasmaCore
+import "Utils.js" as Utils
 
 Item {
 	function setAlpha(c, a) {
@@ -95,7 +96,7 @@ Item {
 			return Kirigami.Theme.backgroundColor
 		}
 	}
-	readonly property color defaultTileColor: plasmoid.configuration.defaultTileColor == 'accent' ? systemPalette.highlight : plasmoid.configuration.defaultTileColor || themeButtonBgColor
+	readonly property color defaultTileColor: plasmoid.configuration.defaultTileColor == 'accent' ? Utils.accentTileColor(systemPalette.highlight) : plasmoid.configuration.defaultTileColor || themeButtonBgColor
 	readonly property bool defaultTileGradient: plasmoid.configuration.defaultTileGradient
 	readonly property color sidebarBackgroundColor: plasmoid.configuration.sidebarBackgroundColor || Kirigami.Theme.backgroundColor
 	readonly property color menuItemTextColor2: setAlpha(Kirigami.Theme.textColor, 0.6)

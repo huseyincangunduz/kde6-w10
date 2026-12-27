@@ -18,9 +18,9 @@ DropArea {
 
 	// A tile color can be "accent" instead of a fixed color.
 	// Not Kirigami.Theme: a Plasma style with its own colors ignores the system's accent color.
-	readonly property color accentTextColor: systemPalette.highlightedText
+	readonly property color accentTextColor: "white"
 	function tileColor(value) {
-		return value == "accent" ? systemPalette.highlight : value
+		return value == "accent" ? Utils.accentTileColor(systemPalette.highlight) : value
 	}
 	SystemPalette { id: systemPalette }
 

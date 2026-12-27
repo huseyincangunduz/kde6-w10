@@ -6,6 +6,8 @@ import QtQuick.Dialogs as QtDialogs
 import QtQuick.Window
 import org.kde.kirigami as Kirigami
 
+import "../Utils.js" as Utils
+
 
 QQC2.TextField {
 	id: colorField
@@ -42,7 +44,7 @@ QQC2.TextField {
 	SystemPalette { id: systemPalette }
 	readonly property color valueColor: {
 		if (value == 'accent') {
-			return systemPalette.highlight
+			return Utils.accentTileColor(systemPalette.highlight)
 		}
 		if (value == '' && defaultColor) {
 			return defaultColor

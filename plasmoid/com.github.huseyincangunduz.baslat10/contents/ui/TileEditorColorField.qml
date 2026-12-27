@@ -9,6 +9,8 @@ import org.kde.kirigami as Kirigami
 
 import org.kde.plasma.components as PlasmaComponents3
 
+import "Utils.js" as Utils
+
 PlasmaComponents3.TextField {
 	id: colorField
 	font.family: "monospace"
@@ -44,7 +46,7 @@ PlasmaComponents3.TextField {
 	SystemPalette { id: systemPalette }
 	readonly property color valueColor: {
 		if (value == 'accent') {
-			return systemPalette.highlight
+			return Utils.accentTileColor(systemPalette.highlight)
 		}
 		if (value == '' && defaultColor) {
 			return defaultColor

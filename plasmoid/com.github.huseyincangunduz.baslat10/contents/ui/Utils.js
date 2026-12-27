@@ -28,3 +28,19 @@ function parseDropUrl(url) {
 		return url
 	}
 }
+
+// Tiles in the accent color have white text, like in Windows 10. KDE mixes the accent
+// with the background, so it can be too bright for that: darken it to a contrast of 3.
+function accentTileColor(accent) {
+	function linear(c) {
+		return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4)
+	}
+	function contrast(c) {
+		return 1.05 / (0.2126 * linear(c.r) + 0.7152 * linear(c.g) + 0.0722 * linear(c.b) + 0.05)
+	}
+	var color = accent
+	for (var f = 0.98; contrast(color) < 3 && f > 0; f -= 0.02) {
+		color = Qt.rgba(accent.r * f, accent.g * f, accent.b * f, accent.a)
+	}
+	return color
+}
