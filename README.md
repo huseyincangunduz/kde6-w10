@@ -50,7 +50,7 @@ Koyuya dönmek için `W10Dark` ve `w10-dark` kullan. Açık pencerelerle koyu g�
 
 Pencere çerçeveleri ve uygulama stili [Klassy](https://github.com/paulmcauley/klassy)'den gelir. Klassy bu depoda bulunmaz. Kurulu değilse betik, Fedora'da resmî deposundan indirip derler (`sudo` ister). Diğer dağıtımlarda önce Klassy'yi kendin kur, sonra betiği çalıştır.
 
-Kullanılan ön ayar **Defenestrated 10**. Elle seçmek için: Klassy ayarları → Presets… → Defenestrated 10 → Load.
+Kullanılan ön ayar **Defenestrated 10**. Elle seçmek için: Klassy ayarları → Presets… → Defenestrated 10 → Load. Betik ayrıca ön ayarın pencere etrafına çektiği çizgiyi kaldırır, yalnızca gölge kalır. Çizgiyi geri istersen Klassy ayarlarında Window Outline Style'ı değiştir.
 
 Betik Klassy'nin `plasma6.6` dalını kullanır. Başka bir dal için: `KLASSY_DAL=master ./kur.sh`
 

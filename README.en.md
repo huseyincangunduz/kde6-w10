@@ -50,7 +50,7 @@ Use `W10Dark` and `w10-dark` to go back. For light windows with a dark taskbar, 
 
 Window decorations and the application style come from [Klassy](https://github.com/paulmcauley/klassy), which is not included in this repository. If it is missing, the script downloads and builds it from the official repository on Fedora (needs `sudo`). On other distributions, install Klassy yourself first, then run the script.
 
-The preset used is **Defenestrated 10**. To pick it by hand: Klassy settings → Presets… → Defenestrated 10 → Load.
+The preset used is **Defenestrated 10**. To pick it by hand: Klassy settings → Presets… → Defenestrated 10 → Load. The script also removes the outline that the preset draws around windows, leaving only the shadow. To get it back, change Window Outline Style in the Klassy settings.
 
 The script builds Klassy's `plasma6.6` branch. For another branch: `KLASSY_DAL=master ./setup.sh`
 

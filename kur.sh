@@ -132,6 +132,10 @@ if [ "$KLASSY" = 1 ]; then
     if command -v klassy-settings >/dev/null; then
         bilgi "$(m "Klassy ön ayarı: $KLASSY_ONAYAR" "Klassy preset: $KLASSY_ONAYAR")"
         if klassy-settings -w "$KLASSY_ONAYAR"; then
+            # Ön ayar pencerelerin etrafına çizgi çekiyor. Onu kaldır, gölge yeterli.
+            for durum in Active Inactive; do
+                kwriteconfig6 --file klassy/klassyrc --group WindowOutlineStyle --key "WindowOutlineStyle$durum" WindowOutlineNone
+            done
             kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key library org.kde.klassy
             kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key theme Klassy
             kwriteconfig6 --notify --file kdeglobals --group KDE --key widgetStyle Klassy
