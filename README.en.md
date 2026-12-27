@@ -18,6 +18,7 @@ The script first backs up the settings it changes to `~/.local/share/kde6-w10-ye
 |---|---|
 | `-y` | Do not ask questions |
 | `--dark` / `--light` | Apply the dark or light theme. Without it, the script asks |
+| `--accent "#00d3b8"` | Use this color instead of Windows blue. Later runs remember it, `--accent blue` goes back |
 | `--no-klassy` | Do not install Klassy or touch its settings |
 | `--no-panel` | Do not change the panel layout |
 
@@ -57,7 +58,7 @@ The script builds Klassy's `plasma6.6` branch. For another branch: `KLASSY_DAL=m
 ## Known issues
 
 - `tepsi10` relies on internals of the KDE system tray, so a major Plasma update may break it. If it cannot find the tray, KDE's own arrow stays visible.
-- A custom accent color in System Settings overrides the selection colors of the scheme. Keep the accent color set to "From current color scheme".
+- A custom accent color in System Settings overrides the selection colors of the scheme. Keep the accent color set to "From current color scheme" and run the script with `--accent` if you want another color. Very bright colors are darkened a little so that white text stays readable.
 
 ## Credits and license
 

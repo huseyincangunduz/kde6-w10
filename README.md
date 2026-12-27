@@ -18,6 +18,7 @@ Betik değiştireceği ayarları önce `~/.local/share/kde6-w10-yedek/` altına 
 |---|---|
 | `-y` | Soru sormaz |
 | `--koyu` / `--acik` | Koyu ya da açık temayı uygular. Verilmezse betik sorar |
+| `--vurgu "#00d3b8"` | Windows mavisi yerine bu rengi kullanır. Sonraki çalıştırmalarda hatırlanır, `--vurgu mavi` geri döner |
 | `--klassysiz` | Klassy'yi kurmaz, ayarlarına dokunmaz |
 | `--panelsiz` | Panelin düzenini değiştirmez |
 
@@ -57,7 +58,7 @@ Betik Klassy'nin `plasma6.6` dalını kullanır. Başka bir dal için: `KLASSY_D
 ## Bilinenler
 
 - `tepsi10`, KDE sistem tepsisinin iç yapısını kullanır ve büyük bir Plasma güncellemesinde bozulabilir. Tepsiyi bulamazsa KDE'nin kendi oku görünür kalır.
-- Sistem Ayarları'nda özel vurgu rengi seçmek şemadaki seçim renklerini ezer. Vurgu rengini "renk şemasından" olarak bırak.
+- Sistem Ayarları'nda özel vurgu rengi seçmek şemadaki seçim renklerini ezer. Vurgu rengini "renk şemasından" olarak bırak, başka bir renk istersen betiği `--vurgu` ile çalıştır. Beyaz yazı okunsun diye çok açık renkler biraz koyultulur.
 
 ## Kaynaklar ve lisans
 

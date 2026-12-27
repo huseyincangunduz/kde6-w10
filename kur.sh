@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
 # KDE Plasma 6 için Windows 10 görünümü kurulum betiği.
-# Kullanım: ./kur.sh [-y] [--koyu|--acik] [--klassysiz] [--panelsiz]
+# Kullanım: ./kur.sh [-y] [--koyu|--acik] [--vurgu RENK] [--klassysiz] [--panelsiz]
 # English: run ./setup.sh (same installer, English messages)
 set -euo pipefail
 
@@ -20,25 +20,34 @@ ONBELLEK="${XDG_CACHE_HOME:-$HOME/.cache}/kde6-w10"
 DIL="${W10_DIL:-tr}"
 m() { if [ "$DIL" = en ]; then printf '%s' "$2"; else printf '%s' "$1"; fi; }
 
-HEP_EVET=0 KLASSY=1 PANEL=1 TEMA=""
-for arg in "$@"; do
+HEP_EVET=0 KLASSY=1 PANEL=1 TEMA="" VURGU=""
+while [ $# -gt 0 ]; do
+    arg="$1"; shift
     case "$arg" in
+        --vurgu|--accent)
+            [ $# -gt 0 ] || { echo "$(m "$arg bir renk ister, tırnak içinde: $arg \"#00d3b8\"" "$arg needs a color, in quotes: $arg \"#00d3b8\"")" >&2; exit 2; }
+            VURGU="$1"; shift ;;
+        --vurgu=*|--accent=*) VURGU="${arg#*=}" ;;
         -y|--evet|--yes) HEP_EVET=1 ;;
         --koyu|--dark) TEMA=koyu ;;
         --acik|--açık|--light) TEMA=acik ;;
         --klassysiz|--no-klassy) KLASSY=0 ;;
         --panelsiz|--no-panel) PANEL=0 ;;
         -h|--help|--yardim)
-            m "Kullanım: ./kur.sh [-y] [--koyu|--acik] [--klassysiz] [--panelsiz]
+            m "Kullanım: ./kur.sh [-y] [--koyu|--acik] [--vurgu RENK] [--klassysiz] [--panelsiz]
   -y            Soru sormadan devam et
   --koyu        Koyu temayı uygula
   --acik        Açık temayı uygula
+  --vurgu RENK  Windows mavisi yerine bu rengi kullan, örneğin \"#00d3b8\".
+                Sonraki kurulumlarda hatırlanır, \"mavi\" yazınca geri döner
   --klassysiz   Klassy'yi kurma, ayarlarına dokunma
   --panelsiz    Panelin düzenini değiştirme
-" "Usage: ./setup.sh [-y] [--dark|--light] [--no-klassy] [--no-panel]
+" "Usage: ./setup.sh [-y] [--dark|--light] [--accent COLOR] [--no-klassy] [--no-panel]
   -y            Do not ask questions
   --dark        Apply the dark theme
   --light       Apply the light theme
+  --accent COLOR  Use this color instead of Windows blue, for example \"#00d3b8\".
+                Remembered by later runs, \"blue\" goes back
   --no-klassy   Do not install Klassy or touch its settings
   --no-panel    Do not change the panel layout
 "
@@ -47,6 +56,13 @@ for arg in "$@"; do
         *) echo "$(m "Bilinmeyen seçenek: $arg (yardım: --help)" "Unknown option: $arg (see --help)")" >&2; exit 2 ;;
     esac
 done
+
+case "${VURGU,,}" in
+    ""|mavi|blue) VURGU="${VURGU:+mavi}" ;;
+    *)
+        VURGU="${VURGU#\#}"; VURGU="${VURGU,,}"
+        [[ "$VURGU" =~ ^[0-9a-f]{6}$ ]] || { echo "$(m "Renk #RRGGBB biçiminde olmalı, örneğin \"#00d3b8\"" "The color must look like #RRGGBB, for example \"#00d3b8\"")" >&2; exit 2; } ;;
+esac
 
 bilgi() { printf '\n\033[1;34m==>\033[0m %s\n' "$*"; }
 uyari() { printf '\033[1;33m!!\033[0m %s\n' "$*" >&2; }
@@ -84,10 +100,50 @@ if [ "$TEMA" = acik ]; then STIL=w10-light RENK=W10Light; else STIL=w10-dark REN
 # --- Yedek -------------------------------------------------------------------
 YEDEK="$VERI/kde6-w10-yedek/$(date +%Y%m%d-%H%M%S)"
 mkdir -p "$YEDEK"
-for d in kdeglobals kwinrc plasmarc plasma-org.kde.plasma.desktop-appletsrc klassy; do
+for d in kdeglobals kwinrc plasmarc kde6-w10rc plasma-org.kde.plasma.desktop-appletsrc klassy; do
     if [ -e "$AYAR/$d" ]; then cp -r "$AYAR/$d" "$YEDEK/"; fi
 done
 bilgi "$(m "Ayarların yedeği: $YEDEK" "Backup of your settings: $YEDEK")"
+
+# --- Vurgu rengi -------------------------------------------------------------
+# Verilmediyse önceki kurulumda seçilen renk korunur
+if [ -z "$VURGU" ]; then
+    VURGU="$(sed -n 's/^Vurgu=\([0-9a-f]\{6\}\)$/\1/p' "$AYAR/kde6-w10rc" 2>/dev/null || true)"
+elif [ "$VURGU" = mavi ]; then
+    VURGU=""
+    rm -f "$AYAR/kde6-w10rc"
+else
+    mkdir -p "$AYAR"
+    printf '[General]\nVurgu=%s\n' "$VURGU" >"$AYAR/kde6-w10rc"
+fi
+
+# Kurulu bir renk dosyasındaki Windows mavisini ve tonlarını vurgu rengine çevirir.
+# KDE'nin kendi vurgu ayarı rengi arka planla karıştırıp yazıyı siyah yapabiliyor.
+boya() {
+    [ -n "$VURGU" ] || return 0
+    local gecici
+    gecici="$(mktemp)"
+    awk -v r=$((16#${VURGU:0:2})) -v g=$((16#${VURGU:2:2})) -v b=$((16#${VURGU:4:2})) '
+        function dogrusal(c) { c /= 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ^ 2.4 }
+        function karsitlik(k) { return 1.05 / (0.2126 * dogrusal(r * k) + 0.7152 * dogrusal(g * k) + 0.0722 * dogrusal(b * k) + 0.05) }
+        function koyu(k) { return sprintf("%d,%d,%d", r * k + 0.5, g * k + 0.5, b * k + 0.5) }
+        function acik(k) { return sprintf("%d,%d,%d", r + (255 - r) * k + 0.5, g + (255 - g) * k + 0.5, b + (255 - b) * k + 0.5) }
+        BEGIN {
+            FS = OFS = "="
+            # Üstündeki beyaz yazı okunsun
+            for (k = 1; karsitlik(k) < 3; k -= 0.01);
+            r *= k; g *= k; b *= k
+            yeni["0,120,215"] = koyu(1)
+            yeni["0,102,204"] = yeni["0,90,158"] = koyu(0.75)
+            yeni["0,62,112"] = koyu(0.52)
+            yeni["118,185,237"] = acik(0.5)
+            yeni["204,228,247"] = acik(0.8)
+            yeni["225,240,252"] = acik(0.88)
+        }
+        $2 in yeni { $2 = yeni[$2] }
+        { print }' "$1" >"$gecici" && cat "$gecici" >"$1"
+    rm -f "$gecici"
+}
 
 # --- Klassy ------------------------------------------------------------------
 klassy_kur() {
@@ -152,9 +208,11 @@ fi
 bilgi "$(m "Renk şemaları ve Plasma stilleri" "Color schemes and Plasma styles")"
 mkdir -p "$VERI/color-schemes" "$VERI/plasma/desktoptheme"
 cp "$BURASI"/renk-semasi/*.colors "$VERI/color-schemes/"
+for s in W10Dark W10Light; do boya "$VERI/color-schemes/$s.colors"; done
 for s in w10-dark w10-light; do
     mkdir -p "$VERI/plasma/desktoptheme/$s"
     cp -r "$BURASI/plasma-stili/$s/." "$VERI/plasma/desktoptheme/$s/"
+    boya "$VERI/plasma/desktoptheme/$s/colors"
 done
 
 bilgi "$(m "Plasmoid'ler" "Widgets")"
