@@ -16,19 +16,26 @@ Item {
 
     // Masaüstü tıklamayla değil, üzerinde beklemeyle mi gösteriliyor?
     property bool peeking: false
-    // Düğme ile ekran kenarı arasında kalan panel payı
-    property int edgeGap: 0
-
-    function updateEdgeGap() {
+    // Düğme ile ekran kenarı arasında kalan panel payı. Panel düğmeyi sonradan
+    // kaydırabildiği için üst öğelerin konumları da okunur, değişince yenilenir.
+    readonly property int edgeGap: {
         const win = button.Window.window
         if (!win) {
-            return
+            return 0
         }
-        const end = button.mapToItem(null, button.width, button.height)
-        const gap = Math.round(vertical ? win.height - end.y : win.width - end.x)
+        let end = vertical ? button.height : button.width
+        for (let item = button; item; item = item.parent) {
+            end += vertical ? item.y : item.x
+        }
+        const gap = Math.round((vertical ? win.height : win.width) - end)
         // Büyükse düğme panelin ucunda değildir, uzatma
-        edgeGap = gap > 0 && gap <= 12 ? gap : 0
+        return gap > 0 && gap <= 12 ? gap : 0
     }
+
+    // Plasma, panelin kenar payındaki fare hareketlerini içeri kaydırıp iletir
+    // (PanelView::positionAdjustedForContainment). Kaydırılan nokta temaya göre
+    // düğmenin birkaç piksel önüne düşebildiği için orası da dinlenir.
+    readonly property int leadIn: edgeGap > 0 ? 4 : 0
 
     function click() {
         peekTimer.stop()
@@ -48,9 +55,6 @@ Item {
         }
     }
 
-    onWidthChanged: Qt.callLater(updateEdgeGap)
-    onHeightChanged: Qt.callLater(updateEdgeGap)
-    Component.onCompleted: Qt.callLater(updateEdgeGap)
     Component.onDestruction: endPeek()
 
     activeFocusOnTab: true
@@ -84,19 +88,20 @@ Item {
     MouseArea {
         id: mouse
         anchors.fill: parent
+        anchors.leftMargin: button.vertical ? 0 : -button.leadIn
+        anchors.topMargin: button.vertical ? -button.leadIn : 0
         anchors.rightMargin: button.vertical ? 0 : -button.edgeGap
         anchors.bottomMargin: button.vertical ? -button.edgeGap : 0
         hoverEnabled: true
 
-        onEntered: {
-            button.updateEdgeGap()
-            peekTimer.restart()
-        }
+        onEntered: peekTimer.restart()
         onExited: button.endPeek()
         onClicked: button.click()
 
         Rectangle {
             anchors.fill: parent
+            anchors.leftMargin: -mouse.anchors.leftMargin
+            anchors.topMargin: -mouse.anchors.topMargin
             color: Kirigami.Theme.textColor
             opacity: mouse.pressed ? 0.3 : mouse.containsMouse || button.activeFocus ? 0.15 : 0
         }
