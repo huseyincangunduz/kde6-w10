@@ -33,5 +33,7 @@ PlasmoidItem {
         Layout.minimumHeight: root.vertical ? root.thickness : 0
         Layout.preferredHeight: Layout.minimumHeight
         Layout.maximumHeight: root.vertical ? root.thickness : Infinity
+
+        TaskIconSize {}
     }
 }
