@@ -11,8 +11,8 @@ Item {
 	readonly property bool available: isReady(usageSensor)
 	readonly property real usage: available ? Math.max(0, Math.min(100, usageSensor.value)) : 0
 
-	// The first sensor that works. A temperature of 0 means that there is no reading:
-	// ksystemstats can list CPU temperatures that it is not able to read.
+	// The first sensor that works, the others are fallbacks. Sensors are 0 until
+	// their first reading, and stay 0 if the hardware has no temperature.
 	readonly property real temperature: {
 		for (var i = 0; i < temperatureSensors.count; i++) {
 			var sensor = temperatureSensors.objectAt(i)
