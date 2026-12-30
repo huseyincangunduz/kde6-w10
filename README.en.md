@@ -43,7 +43,7 @@ Use `W10Dark` and `w10-dark` to go back. For light windows with a dark taskbar, 
 |---|---|
 | `renk-semasi/` | W10 Dark and W10 Light color schemes |
 | `plasma-stili/` | W10 Dark and W10 Light Plasma styles: panel, task buttons and square popups |
-| `plasmoid/…baslat10` | Tiled start menu |
+| `plasmoid/…baslat10` | Tiled start menu. Live tiles: calendar, media, CPU, GPU, RAM |
 | `plasmoid/…peek10` | Thin "show desktop" button that peeks at the desktop when you hover over it. Also brings taskbar icons closer to their Windows 10 size |
 | `plasmoid/…tepsi10` | Compact popup for hidden tray icons |
 

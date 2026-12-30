@@ -470,7 +470,7 @@ DropArea {
 	}
 
 	function getTileLabel(tile) {
-		if (tile.tileType == "calendar" || tile.tileType == "media") {
+		if (isLiveTile(tile)) {
 			return tile.label || ""
 		} else if (tile.url) {
 			var app = appsModel.tileGridModel.getApp(tile.url)
@@ -824,6 +824,30 @@ DropArea {
 	}
 
 	//--- Live tiles
+	readonly property var liveTileSources: ({
+		calendar: "LiveTileCalendar.qml",
+		media: "LiveTileMedia.qml",
+		cpu: "LiveTileSystem.qml",
+		gpu: "LiveTileSystem.qml",
+		ram: "LiveTileSystem.qml",
+		system: "LiveTileSystem.qml",
+	})
+
+	function isLiveTile(tile) {
+		return !!tile.tileType && tile.tileType in liveTileSources
+	}
+
+	// Shared by the tiles, see SystemMetric.qml.
+	readonly property var systemMetrics: ({ cpu: cpuMetric, gpu: gpuMetric, ram: ramMetric })
+	function hasSystemTile(kind) {
+		return tileModel.some(function(tile) {
+			return tile.tileType == kind || tile.tileType == "system"
+		})
+	}
+	SystemMetric { id: cpuMetric; kind: "cpu"; active: widget.expanded && tileGrid.hasSystemTile(kind) }
+	SystemMetric { id: gpuMetric; kind: "gpu"; active: widget.expanded && tileGrid.hasSystemTile(kind) }
+	SystemMetric { id: ramMetric; kind: "ram"; active: widget.expanded && tileGrid.hasSystemTile(kind) }
+
 	// Apps offered in the "Open on Click" menu. Any other app can be entered in the tile editor.
 	readonly property var liveTileApps: ({
 		calendar: [
@@ -847,7 +871,19 @@ DropArea {
 			"org.videolan.VLC.desktop",
 			"org.kde.haruna.desktop",
 		],
+		cpu: systemMonitorApps,
+		gpu: systemMonitorApps,
+		ram: systemMonitorApps,
+		system: systemMonitorApps,
 	})
+	readonly property var systemMonitorApps: [
+		"org.kde.plasma-systemmonitor.desktop",
+		"io.missioncenter.MissionCenter.desktop",
+		"net.nokyan.Resources.desktop",
+		"org.gnome.SystemMonitor.desktop",
+		"btop.desktop",
+		"htop.desktop",
+	]
 
 	function installedApps(urls) {
 		var names = {}
@@ -875,7 +911,7 @@ DropArea {
 			pos = findOpenPos(2, 2)
 		}
 		// The media tile shows the app that is playing, unless the user chooses an app.
-		var apps = tileType == "calendar" ? installedApps(liveTileApps.calendar) : []
+		var apps = tileType != "media" ? installedApps(liveTileApps[tileType]) : []
 		return addTile(pos.x, pos.y, {
 			tileType: tileType,
 			label: label, // Used to sort the tiles of a group.
@@ -884,7 +920,7 @@ DropArea {
 	}
 
 	function isAppTile(tile, url) {
-		return tile.url == url && tile.tileType != "calendar" && tile.tileType != "media"
+		return tile.url == url && !isLiveTile(tile)
 	}
 
 	function hasAppTile(url) {

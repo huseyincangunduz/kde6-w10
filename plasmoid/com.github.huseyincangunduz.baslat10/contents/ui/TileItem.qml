@@ -104,7 +104,7 @@ Item {
 		id: liveTileLoader
 		anchors.fill: parent
 		anchors.margins: cellMargin
-		source: appObj.isLive ? (modelData.tileType == "media" ? "LiveTileMedia.qml" : "LiveTileCalendar.qml") : ""
+		source: appObj.isLive ? tileGrid.liveTileSources[modelData.tileType] : ""
 	}
 
 	// The tile follows the mouse (drag.target), so only the internal drag events
