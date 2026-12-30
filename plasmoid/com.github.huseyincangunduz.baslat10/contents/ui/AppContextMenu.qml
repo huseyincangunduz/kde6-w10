@@ -150,7 +150,8 @@ Item {
 				}
 				choices.unshift({
 					url: "",
-					name: tile.tileType == "media" ? i18n("The app that is playing") : i18n("Nothing"),
+					name: tile.tileType == "media" ? i18n("The app that is playing")
+						: tile.tileType == "weather" ? i18n("BBC Weather website") : i18n("Nothing"),
 				})
 
 				var subMenu = subMenuComponent.createObject(menu, { visualParent: openItem.action })

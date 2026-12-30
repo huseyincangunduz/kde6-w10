@@ -831,6 +831,7 @@ DropArea {
 		gpu: "LiveTileSystem.qml",
 		ram: "LiveTileSystem.qml",
 		system: "LiveTileSystem.qml",
+		weather: "LiveTileWeather.qml",
 	})
 
 	function isLiveTile(tile) {
@@ -875,6 +876,10 @@ DropArea {
 		gpu: systemMonitorApps,
 		ram: systemMonitorApps,
 		system: systemMonitorApps,
+		weather: [
+			"org.kde.kweather.desktop",
+			"org.gnome.Weather.desktop",
+		],
 	})
 	readonly property var systemMonitorApps: [
 		"org.kde.plasma-systemmonitor.desktop",
@@ -884,6 +889,28 @@ DropArea {
 		"btop.desktop",
 		"htop.desktop",
 	]
+
+	// Weather by place, see LiveTileWeather.qml.
+	property var weatherCache: ({})
+
+	// The city of Plasma's weather widget, if it is in the same panel or its tray.
+	function widgetWeatherPlace(containment) {
+		var applets = containment && containment.applets || []
+		for (var i = 0; i < applets.length; i++) {
+			var applet = applets[i]
+			var place = ""
+			if (applet.pluginName == "org.kde.plasma.weather") {
+				var settings = applet.configuration
+				place = settings && settings.provider == "bbcukmet" && settings.placeInfo || ""
+			} else {
+				place = widgetWeatherPlace(applet) // The system tray has its own applets.
+			}
+			if (place) {
+				return place
+			}
+		}
+		return ""
+	}
 
 	function installedApps(urls) {
 		var names = {}
@@ -912,11 +939,15 @@ DropArea {
 		}
 		// The media tile shows the app that is playing, unless the user chooses an app.
 		var apps = tileType != "media" ? installedApps(liveTileApps[tileType]) : []
-		return addTile(pos.x, pos.y, {
+		var props = {
 			tileType: tileType,
 			label: label, // Used to sort the tiles of a group.
 			url: apps.length > 0 ? apps[0].url : "",
-		})
+		}
+		if (tileType == "weather") {
+			props.weatherPlace = widgetWeatherPlace(plasmoid.containment)
+		}
+		return addTile(pos.x, pos.y, props)
 	}
 
 	function isAppTile(tile, url) {

@@ -607,3 +607,48 @@ msgstr "%%1"
 msgctxt "temperature"
 msgid "%1 °C"
 msgstr "%1 °C"
+
+#: ../contents/ui/LiveTileMenu.qml
+msgid "Weather"
+msgstr "Hava Durumu"
+
+#: ../contents/ui/TileItem.qml
+msgid "Choose City…"
+msgstr "Şehir Seç…"
+
+#: ../contents/ui/LiveTileWeather.qml
+msgid "Choose a city"
+msgstr "Şehir seç"
+
+#: ../contents/ui/LiveTileWeather.qml
+msgid "Weather is not available"
+msgstr "Hava durumu kullanılamıyor"
+
+#: ../contents/ui/LiveTileWeather.qml
+msgctxt "temperature without unit"
+msgid "%1°"
+msgstr "%1°"
+
+#: ../contents/ui/TileEditorWeatherCity.qml
+msgid "City"
+msgstr "Şehir"
+
+#: ../contents/ui/TileEditorWeatherCity.qml
+msgid "Search for a city…"
+msgstr "Şehir ara…"
+
+#: ../contents/ui/TileEditorWeatherCity.qml
+msgid "Searching…"
+msgstr "Aranıyor…"
+
+#: ../contents/ui/TileEditorWeatherCity.qml
+msgid "No city found"
+msgstr "Şehir bulunamadı"
+
+#: ../contents/ui/TileEditorWeatherCity.qml
+msgid "Could not connect to BBC Weather"
+msgstr "BBC Weather'a bağlanılamadı"
+
+#: ../contents/ui/AppContextMenu.qml
+msgid "BBC Weather website"
+msgstr "BBC Weather sitesi"

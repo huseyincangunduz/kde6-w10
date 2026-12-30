@@ -172,6 +172,14 @@ Item {
 					if (modelData.tileType == "calendar") {
 						menu.addCalendarEventsMenu(tileGrid.tileModel[index])
 					}
+					if (modelData.tileType == "weather") {
+						var cityItem = menu.newMenuItem()
+						cityItem.text = i18n("Choose City…")
+						cityItem.icon = "mark-location"
+						cityItem.onClicked.connect(function(){
+							tileItem.openTileEditor()
+						})
+					}
 					menu.addOpenOnClickMenu(tileGrid.tileModel[index])
 				}
 			} else {

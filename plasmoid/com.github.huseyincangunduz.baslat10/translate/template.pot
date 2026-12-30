@@ -596,3 +596,48 @@ msgstr ""
 msgctxt "temperature"
 msgid "%1 °C"
 msgstr ""
+
+#: ../contents/ui/LiveTileMenu.qml
+msgid "Weather"
+msgstr ""
+
+#: ../contents/ui/TileItem.qml
+msgid "Choose City…"
+msgstr ""
+
+#: ../contents/ui/LiveTileWeather.qml
+msgid "Choose a city"
+msgstr ""
+
+#: ../contents/ui/LiveTileWeather.qml
+msgid "Weather is not available"
+msgstr ""
+
+#: ../contents/ui/LiveTileWeather.qml
+msgctxt "temperature without unit"
+msgid "%1°"
+msgstr ""
+
+#: ../contents/ui/TileEditorWeatherCity.qml
+msgid "City"
+msgstr ""
+
+#: ../contents/ui/TileEditorWeatherCity.qml
+msgid "Search for a city…"
+msgstr ""
+
+#: ../contents/ui/TileEditorWeatherCity.qml
+msgid "Searching…"
+msgstr ""
+
+#: ../contents/ui/TileEditorWeatherCity.qml
+msgid "No city found"
+msgstr ""
+
+#: ../contents/ui/TileEditorWeatherCity.qml
+msgid "Could not connect to BBC Weather"
+msgstr ""
+
+#: ../contents/ui/AppContextMenu.qml
+msgid "BBC Weather website"
+msgstr ""

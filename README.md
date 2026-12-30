@@ -43,7 +43,7 @@ Koyuya dönmek için `W10Dark` ve `w10-dark` kullan. Açık pencerelerle koyu g�
 |---|---|
 | `renk-semasi/` | W10 Koyu ve W10 Açık renk şemaları |
 | `plasma-stili/` | W10 Koyu ve W10 Açık Plasma stilleri: panel, görev düğmeleri ve köşeli açılır pencereler |
-| `plasmoid/…baslat10` | Döşemeli başlat menüsü. Canlı döşemeler: takvim, medya, CPU, GPU, RAM |
+| `plasmoid/…baslat10` | Döşemeli başlat menüsü. Canlı döşemeler: takvim, medya, hava durumu, CPU, GPU, RAM |
 | `plasmoid/…peek10` | İnce "masaüstünü göster" düğmesi, üzerinde bekleyince göz atma. Görev çubuğu simgelerini de Windows 10 boyutuna yaklaştırır |
 | `plasmoid/…tepsi10` | Gizli tepsi simgeleri için küçük pencere |
 

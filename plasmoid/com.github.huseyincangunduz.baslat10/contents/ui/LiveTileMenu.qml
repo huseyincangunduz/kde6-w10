@@ -20,6 +20,11 @@ PlasmaExtras.MenuItem {
 			onClicked: tileGrid.addLiveTile("media", text, cellContextMenu.cellX, cellContextMenu.cellY)
 		}
 		PlasmaExtras.MenuItem {
+			icon: "weather-clouds"
+			text: i18n("Weather")
+			onClicked: tileGrid.addLiveTile("weather", text, cellContextMenu.cellX, cellContextMenu.cellY)
+		}
+		PlasmaExtras.MenuItem {
 			icon: "utilities-system-monitor"
 			text: i18n("System")
 			onClicked: tileGrid.addLiveTile("system", text, cellContextMenu.cellX, cellContextMenu.cellY)

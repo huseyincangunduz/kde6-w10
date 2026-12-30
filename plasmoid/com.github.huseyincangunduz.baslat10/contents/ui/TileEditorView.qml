@@ -61,6 +61,8 @@ ColumnLayout {
 			Layout.fillWidth: true
 			width: scrollView.availableWidth
 
+			TileEditorWeatherCity {}
+
 			TileEditorField {
 				// visible: appObj.isLauncher
 				title: appObj.isLive ? i18n("Open on Click") : i18n("Url")
